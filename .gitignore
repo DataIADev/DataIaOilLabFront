@@ -16,6 +16,7 @@
 # next.js
 /.next/
 /.next-build/
+/.next-session-audit/
 /out/
 
 # production
@@ -44,4 +45,5 @@ tmp/
 
 # typescript
 *.tsbuildinfo
+tsconfig.build.json
 next-env.d.ts

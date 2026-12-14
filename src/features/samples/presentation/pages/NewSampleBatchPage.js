@@ -582,11 +582,19 @@ const NuevoLoteMuestrasPage = () => {
       setPuntosMuestreo(options.samplingPoints || []);
       setLubricantes(options.lubricants || []);
       if (user && !isGlobalUser(user) && user.empresa_id) {
+        const ownCompany = companies.find((item) => String(item.id) === String(user.empresa_id)) || externalCompany;
+        // The company is already fixed for a company user. Reuse exactly the
+        // same source values used when a global user selects a company; blank
+        // company fields deliberately remain blank.
+        const contactData = getCompanyContactData(ownCompany);
         setForm((prev) => ({
           ...prev,
           tipo_cliente: "registrado",
           cliente_empresa: String(user.empresa_id),
           cliente_ocasional_nombre: "",
+          contacto_nombre: contactData.contacto_nombre,
+          contacto_telefono: contactData.contacto_telefono,
+          contacto_email: contactData.contacto_email,
         }));
         loadTiposGestion(user.empresa_id);
       }
@@ -613,6 +621,24 @@ const NuevoLoteMuestrasPage = () => {
         if (i !== index) return muestra;
 
         const updated = { ...muestra, [field]: value };
+
+        if (field === "lubricante_catalogo" && value) {
+          const lubricant = lubricantes.find((item) => String(item.id) === String(value));
+          if (lubricant) {
+            updated.fabricante = lubricant.fabricante || "";
+            updated.referencia_marca = lubricant.referencia || "";
+          }
+        }
+
+        if (field === "fabricante" || field === "referencia_marca") {
+          const normalize = (text) => (text || "").trim().toLocaleLowerCase();
+          const match = lubricantes.find((item) =>
+            normalize(item.fabricante) === normalize(updated.fabricante) &&
+            normalize(item.referencia) === normalize(updated.referencia_marca) &&
+            normalize(updated.referencia_marca)
+          );
+          updated.lubricante_catalogo = match ? String(match.id) : "";
+        }
 
         if (field === "condicion" && value === "nueva") {
           updated.equipo_modo = "catalogo";
@@ -1265,7 +1291,7 @@ const NuevoLoteMuestrasPage = () => {
                   value={form.cliente_ocasional_nombre}
                   onChange={(e) => updateForm("cliente_ocasional_nombre", e.target.value)}
                   className="input-dark"
-                  placeholder="Ej: Taller El Rápido"
+                  placeholder="Nombre de la empresa"
                 />
               </Field>
             )}
@@ -1520,8 +1546,8 @@ const MuestraRow = ({
                   <button type="button" onClick={() => updateMuestra(index, "equipo_modo", "manual")} className={`px-3 py-2 text-sm font-semibold ${muestra.equipo_modo === "manual" ? "bg-red-600 text-white" : "text-gray-300"}`}>Identificación manual</button>
                 </div>
               </Field>
-              {muestra.equipo_modo !== "manual" ? <Field label="Máquina"><select value={muestra.referencia_equipo} onChange={(e) => updateMuestra(index, "referencia_equipo", e.target.value)} className="input-dark"><option value="">Seleccione máquina</option>{maquinasFiltradas.map((machine) => <option key={machine.id} value={machine.id}>{machine.codigo_equipo || machine.nombre}</option>)}</select></Field> : <Field label="Máquina / identificación manual"><input value={muestra.equipo_placa} onChange={(e) => updateMuestra(index, "equipo_placa", e.target.value)} className="input-dark" placeholder="Ej: PKI203" /></Field>}
-              {muestra.equipo_modo !== "manual" ? <Field label="Punto de medida" error={getError("punto_muestreo")}><select value={muestra.punto_muestreo} onChange={(e) => updateMuestra(index, "punto_muestreo", e.target.value)} className="input-dark" disabled={!muestra.referencia_equipo || loadingOptions}><option value="">Seleccione punto de medida</option>{puntosFiltrados.filter((point) => String(point.maquina) === String(muestra.referencia_equipo)).map((point) => <option key={point.id} value={point.id}>{point.nombre}{point.lubricante ? ` · ${point.lubricante}` : ''}</option>)}</select>{selectedPoint && <span className="mt-1 block text-xs text-gray-400">Predeterminado: {selectedPoint.lubricante || 'sin lubricante'} · cambio {selectedPoint.frecuencia_cambio ? `${selectedPoint.frecuencia_cambio} ${selectedPoint.unidad_frecuencia_cambio}` : 'sin definir'} · análisis {selectedPoint.frecuencia_analisis ? `${selectedPoint.frecuencia_analisis} ${selectedPoint.unidad_frecuencia_analisis}` : 'sin definir'}.</span>}</Field> : <Field label="Punto de medida manual"><input value={muestra.punto_manual} onChange={(e) => updateMuestra(index, "punto_manual", e.target.value)} className="input-dark" placeholder="Ej: Reductor lado motor" /><span className="mt-1 block text-xs text-gray-400">{isOccasionalClient ? 'Se conservará como identificación manual en la muestra.' : 'Al guardar se creará o reutilizará este punto para la máquina manual.'}</span></Field>}
+              {muestra.equipo_modo !== "manual" ? <Field label="Máquina"><select value={muestra.referencia_equipo} onChange={(e) => updateMuestra(index, "referencia_equipo", e.target.value)} className="input-dark"><option value="">Seleccione máquina</option>{maquinasFiltradas.map((machine) => <option key={machine.id} value={machine.id}>{machine.codigo_equipo || machine.nombre}</option>)}</select></Field> : <Field label="Máquina / identificación manual"><input value={muestra.equipo_placa} onChange={(e) => updateMuestra(index, "equipo_placa", e.target.value)} className="input-dark" placeholder="Identificación de la máquina" /></Field>}
+              {muestra.equipo_modo !== "manual" ? <Field label="Punto de medida" error={getError("punto_muestreo")}><select value={muestra.punto_muestreo} onChange={(e) => updateMuestra(index, "punto_muestreo", e.target.value)} className="input-dark" disabled={!muestra.referencia_equipo || loadingOptions}><option value="">Seleccione punto de medida</option>{puntosFiltrados.filter((point) => String(point.maquina) === String(muestra.referencia_equipo)).map((point) => <option key={point.id} value={point.id}>{point.nombre}{point.lubricante ? ` · ${point.lubricante}` : ''}</option>)}</select>{selectedPoint && <span className="mt-1 block text-xs text-gray-400">Predeterminado: {selectedPoint.lubricante || 'sin lubricante'} · cambio {selectedPoint.frecuencia_cambio ? `${selectedPoint.frecuencia_cambio} ${selectedPoint.unidad_frecuencia_cambio}` : 'sin definir'} · análisis {selectedPoint.frecuencia_analisis ? `${selectedPoint.frecuencia_analisis} ${selectedPoint.unidad_frecuencia_analisis}` : 'sin definir'}.</span>}</Field> : <Field label="Punto de medida manual"><input value={muestra.punto_manual} onChange={(e) => updateMuestra(index, "punto_manual", e.target.value)} className="input-dark" placeholder="Nombre del punto de medida" /><span className="mt-1 block text-xs text-gray-400">{isOccasionalClient ? 'Se conservará como identificación manual en la muestra.' : 'Al guardar se creará o reutilizará este punto para la máquina manual.'}</span></Field>}
             </div>
           </div>
         )}
@@ -1535,13 +1561,23 @@ const MuestraRow = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <Field label="Lubricante registrado">
+              <select value={muestra.lubricante_catalogo} onChange={(e) => updateMuestra(index, "lubricante_catalogo", e.target.value)} className="input-dark">
+                <option value="">Seleccione un lubricante</option>
+                {lubricantes.map((item) => <option key={item.id} value={item.id}>{item.fabricante} · {item.referencia}</option>)}
+              </select>
+            </Field>
             <Field label="Fabricante">
               <input
                 value={muestra.fabricante}
                 onChange={(e) => updateMuestra(index, "fabricante", e.target.value)}
                 className="input-dark"
-                placeholder="Ej: Mobil, Shell, Terpel"
+                list={`fabricantes-${muestra.tempId}`}
+                placeholder="Escriba o seleccione un fabricante"
               />
+              <datalist id={`fabricantes-${muestra.tempId}`}>
+                {[...new Set(lubricantes.map((item) => item.fabricante).filter(Boolean))].map((name) => <option key={name} value={name} />)}
+              </datalist>
             </Field>
 
             <Field label="Referencia / marca" error={getError("referencia_marca")}>
@@ -1549,14 +1585,12 @@ const MuestraRow = ({
                 value={muestra.referencia_marca}
                 onChange={(e) => updateMuestra(index, "referencia_marca", e.target.value)}
                 className="input-dark"
-                placeholder="Ej: Mobilgear 600 XP"
+                list={`referencias-${muestra.tempId}`}
+                placeholder="Escriba o seleccione una referencia"
               />
-            </Field>
-            <Field label="Lubricante registrado">
-              <select value={muestra.lubricante_catalogo} onChange={(e) => { const item = lubricantes.find((entry) => String(entry.id) === e.target.value); updateMuestra(index, "lubricante_catalogo", e.target.value); if (item) { updateMuestra(index, "fabricante", item.fabricante); updateMuestra(index, "referencia_marca", item.referencia); } }} className="input-dark">
-                <option value="">Seleccione un lubricante</option>
-                {lubricantes.map((item) => <option key={item.id} value={item.id}>{item.fabricante} · {item.referencia}</option>)}
-              </select>
+              <datalist id={`referencias-${muestra.tempId}`}>
+                {[...new Set(lubricantes.filter((item) => !muestra.fabricante.trim() || (item.fabricante || "").trim().toLocaleLowerCase() === muestra.fabricante.trim().toLocaleLowerCase()).map((item) => item.referencia).filter(Boolean))].map((name) => <option key={name} value={name} />)}
+              </datalist>
             </Field>
             {isUsada && <Field label="Frecuencia de cambio para esta muestra"><div className="grid grid-cols-[1fr_110px] gap-2"><input type="number" min="0" value={muestra.frecuencia_cambio_muestra} onChange={(e) => updateMuestra(index, "frecuencia_cambio_muestra", e.target.value)} className="input-dark" placeholder="Predeterminada del punto" /><select value={muestra.unidad_frecuencia_cambio_muestra} onChange={(e) => updateMuestra(index, "unidad_frecuencia_cambio_muestra", e.target.value)} className="input-dark"><option value="horas">Horas</option><option value="dias">Días</option><option value="meses">Meses</option></select></div></Field>}
             {isUsada && <Field label="Frecuencia de análisis para esta muestra"><div className="grid grid-cols-[1fr_110px] gap-2"><input type="number" min="0" value={muestra.frecuencia_analisis_muestra} onChange={(e) => updateMuestra(index, "frecuencia_analisis_muestra", e.target.value)} className="input-dark" placeholder="Predeterminada del punto" /><select value={muestra.unidad_frecuencia_analisis_muestra} onChange={(e) => updateMuestra(index, "unidad_frecuencia_analisis_muestra", e.target.value)} className="input-dark"><option value="horas">Horas</option><option value="dias">Días</option><option value="meses">Meses</option></select></div></Field>}
@@ -1574,7 +1608,7 @@ const MuestraRow = ({
         {isUsada && (
           <>
             <Field label="Periodo aceite">
-              <input type="number" min="0" value={muestra.periodo_servicio_aceite} onChange={(e) => updateMuestra(index, "periodo_servicio_aceite", e.target.value)} className="input-dark" placeholder="Ej: 250" />
+              <input type="number" min="0" value={muestra.periodo_servicio_aceite} onChange={(e) => updateMuestra(index, "periodo_servicio_aceite", e.target.value)} className="input-dark" placeholder="Periodo de servicio" />
             </Field>
 
             <Field label="Unidad aceite">
@@ -1587,7 +1621,7 @@ const MuestraRow = ({
             </Field>
 
             <Field label="Periodo equipo">
-              <input type="number" min="0" value={muestra.periodo_servicio_equipo} onChange={(e) => updateMuestra(index, "periodo_servicio_equipo", e.target.value)} className="input-dark" placeholder="Ej: 5000" />
+              <input type="number" min="0" value={muestra.periodo_servicio_equipo} onChange={(e) => updateMuestra(index, "periodo_servicio_equipo", e.target.value)} className="input-dark" placeholder="Periodo de servicio" />
             </Field>
 
             <Field label="Unidad equipo">

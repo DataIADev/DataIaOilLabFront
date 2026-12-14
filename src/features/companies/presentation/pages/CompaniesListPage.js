@@ -34,7 +34,7 @@ function CompanyTable() {
   const fetchCompanies = async () => {
     setLoading(true);
     try {
-      const data = await companiesService.list();
+      const data = await companiesService.list({ include_internal: true });
       setCompanies(Array.isArray(data) ? data : data?.results || []);
     } catch (error) {
       toast.error('Error al cargar compañías: ' + (error.response?.data?.message || error.message));
@@ -164,6 +164,7 @@ function CompanyTable() {
                   render: (company) => (
                     <div>
                       <strong className="block text-[#e9ebee]">{company.nombre || '-'}</strong>
+                      {company.is_internal && <small className="block text-[#aab3bd]">Empresa interna</small>}
                       <small className="mt-1 block text-[#747a83]">{company.email || 'Sin correo registrado'}</small>
                     </div>
                   ),
@@ -182,11 +183,11 @@ function CompanyTable() {
                   render: (company) => <OverflowMenu items={[
                     { label: 'Ver detalle', icon: Eye, onClick: () => router.push(`/managment-companies/detail-company/${company.id}`) },
                     { label: 'Editar', icon: Pencil, onClick: () => router.push(`/managment-companies/edit-companies/${company.id}`) },
-                    company.status === 'ACTIVE' ? { label: 'Solo lectura', onClick: () => handleCompanyMode(company, 'readonly') } : null,
-                    company.status === 'ACTIVE' ? { label: 'Bloquear', icon: ShieldOff, danger: true, onClick: () => handleCompanyMode(company, 'block') } : null,
-                    ['BLOCKED', 'READ_ONLY'].includes(company.status) ? { label: 'Restaurar acceso', icon: Power, onClick: () => handleCompanyMode(company, 'restore') } : null,
-                    { separator: true },
-                    { label: company.is_active ? 'Desactivar empresa' : 'Activar empresa', icon: Power, danger: company.is_active, onClick: () => handleToggleCompanyStatus(company) },
+                    !company.is_internal && company.status === 'ACTIVE' ? { label: 'Solo lectura', onClick: () => handleCompanyMode(company, 'readonly') } : null,
+                    !company.is_internal && company.status === 'ACTIVE' ? { label: 'Bloquear', icon: ShieldOff, danger: true, onClick: () => handleCompanyMode(company, 'block') } : null,
+                    !company.is_internal && ['BLOCKED', 'READ_ONLY'].includes(company.status) ? { label: 'Restaurar acceso', icon: Power, onClick: () => handleCompanyMode(company, 'restore') } : null,
+                    !company.is_internal ? { separator: true } : null,
+                    !company.is_internal ? { label: company.is_active ? 'Desactivar empresa' : 'Activar empresa', icon: Power, danger: company.is_active, onClick: () => handleToggleCompanyStatus(company) } : null,
                   ]} />,
                 },
               ]}
