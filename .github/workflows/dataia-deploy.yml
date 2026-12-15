@@ -1,0 +1,65 @@
+# DataIA VPS deployment. Disable any legacy deployment workflow before enabling.
+name: DataIA Frontend Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dataia-frontend-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build frontend image
+        run: |
+          docker build --build-arg NEXT_PUBLIC_API_URL=https://dataialab.com/api --build-arg NEXT_PUBLIC_FRONTEND_URL=https://dataialab.com/ -t dataia-oil-lab-frontend:production .
+      - name: Configure SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_PORT: ${{ secrets.VPS_PORT }}
+        run: |
+          set -eu
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/dataia_deploy
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/dataia_deploy ~/.ssh/known_hosts
+          printf 'Host dataia-vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/dataia_deploy\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n  BatchMode yes\n' "$VPS_HOST" "$VPS_USER" "$VPS_PORT" > ~/.ssh/config
+          chmod 600 ~/.ssh/config
+          ssh dataia-vps 'docker version >/dev/null'
+      - name: Transfer image
+        run: |
+          set -o pipefail
+          docker save dataia-oil-lab-frontend:production | gzip -1 | ssh dataia-vps 'gzip -dc | docker load'
+      - name: Deploy frontend
+        env:
+          DEPLOY_SHA: ${{ github.sha }}
+        run: |
+          ssh dataia-vps bash -s -- "$DEPLOY_SHA" <<'REMOTE'
+          set -eu
+          cd /opt/dataia/oil-lab/frontend
+          git fetch origin main
+          git merge --ff-only "$1"
+          test "$(git rev-parse HEAD)" = "$1"
+          test -f .env
+          docker network inspect dataia-edge >/dev/null
+          docker compose -p dataialab-front -f docker-compose.prod.yml up -d --no-build frontend
+          for attempt in $(seq 1 30); do
+            if docker compose -p dataialab-front -f docker-compose.prod.yml exec -T frontend node -e "fetch('http://127.0.0.1:3000/').then(r=>{if(r.status>=500)process.exit(1)}).catch(()=>process.exit(1))"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          docker compose -p dataialab-front -f docker-compose.prod.yml logs --tail=60 frontend
+          exit 1
+          REMOTE

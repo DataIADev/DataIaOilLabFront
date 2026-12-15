@@ -4,11 +4,17 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: https://muestraslubricantesglobal.com/api
-        NEXT_PUBLIC_FRONTEND_URL: https://muestraslubricantesglobal.com/
+        NEXT_PUBLIC_API_URL: https://dataialab.com/api
+        NEXT_PUBLIC_FRONTEND_URL: https://dataialab.com/
+    image: dataia-oil-lab-frontend:production
     container_name: frontend
     env_file:
       - .env
     ports:
       - "3000:3000"
     restart: unless-stopped
+
+networks:
+  dataia-edge:
+    external: true
+    name: dataia-edge
