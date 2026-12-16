@@ -211,7 +211,7 @@ const AuditChanges = ({ before = {}, after = {} }) => {
         {fields.map((field) => (
           <div key={field} className="grid grid-cols-1 gap-1 sm:grid-cols-[130px_1fr_1fr] sm:gap-3">
             <span className="font-semibold text-gray-400">{auditFieldLabels[field] || field}</span>
-            <span className="text-red-200 break-words">Antes: {formatAuditValue(before[field])}</span>
+            <span className="text-go-muted break-words">Antes: {formatAuditValue(before[field])}</span>
             <span className="text-emerald-200 break-words">Después: {formatAuditValue(after[field])}</span>
           </div>
         ))}

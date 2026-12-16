@@ -353,7 +353,7 @@ textarea:focus-visible {
 }
 .go-pill { border: 1px solid #34383f; background: #202226; color: #b9bec6; }
 .go-status-on { border: 1px solid rgba(79,181,122,.22); background: rgba(79,181,122,.08); color: #7bca9b; }
-.go-status-off { border: 1px solid rgba(228,93,101,.22); background: rgba(228,93,101,.08); color: #ee8c92; }
+.go-status-off { border: 1px solid var(--go-border); background: var(--go-surface-raised); color: var(--go-text-soft); }
 
 .go-table-wrap {
   overflow: auto;
@@ -599,10 +599,10 @@ textarea:focus-visible {
   font-size: 13px !important;
   font-weight: 650 !important;
 }
-.assignPage .btn.red,
-.resultPage .btn.red,
-.reviewPage .btn.red,
-.interpPage .btn.red {
+.assignPage .btn.primaryAction,
+.resultPage .btn.primaryAction,
+.reviewPage .btn.primaryAction,
+.interpPage .btn.primaryAction {
   border-color: var(--go-accent) !important;
   background: var(--go-accent) !important;
   color: #fff !important;
@@ -807,7 +807,7 @@ textarea:focus-visible {
 .assignPage .editorHead { background:#1c1e22!important;color:#858b94!important; }
 .assignPage .editorRow { border-color:var(--go-border-soft)!important; }
 .assignPage .resultConfigButton,.assignPage .iconInfo,.assignPage .iconDanger { border-color:#34383f!important;background:#1b1d20!important;color:#aeb3bb!important; }
-.assignPage .iconDanger { color:#df7a81!important;border-color:rgba(228,93,101,.22)!important;background:rgba(228,93,101,.06)!important; }
+.assignPage .iconDanger:is(:hover,:focus-visible) { color:#df7a81!important;border-color:rgba(228,93,101,.22)!important;background:rgba(228,93,101,.06)!important; }
 .assignPage .summaryCard,.assignPage .currentAssignments { background:#191b1e!important;border-color:var(--go-border-soft)!important; }
 
 @media (max-width: 1100px) {

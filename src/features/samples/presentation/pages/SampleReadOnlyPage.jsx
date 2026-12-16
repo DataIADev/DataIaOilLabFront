@@ -13,7 +13,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat('es-CO', {
 const valueOrDash = (value) => value === null || value === undefined || value === '' ? '—' : String(value);
 
 const sampleStatus = (sample) => {
-  if (sample?.estado_operativo === 'invalidada') return { label: 'Invalidada', tone: 'go-status-off' };
+  if (sample?.estado_operativo === 'invalidada') return { label: 'Invalidada', tone: 'go-badge go-badge-danger' };
   if (sample?.is_revisado) return { label: 'Revisada', tone: 'go-status-on' };
   if (sample?.is_resultado_ingresado) return { label: 'Resultados cargados', tone: 'go-badge go-badge-warning' };
   if (sample?.is_ingresado) return { label: 'En laboratorio', tone: 'go-badge go-badge-warning' };
@@ -86,7 +86,7 @@ export default function SampleReadOnlyPage() {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <section className="go-card">
-            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><ClipboardList size={19} className="text-[#e2646a]" /> Datos de la muestra</h2>
+            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><ClipboardList size={19} className="text-go-accent-text" /> Datos de la muestra</h2>
             <dl className="space-y-3 text-sm">
               <Detail label="Fecha de toma" value={formatDate(sample.fecha_toma)} />
               <Detail label="Tipo" value={valueOrDash(sample.tipo_muestra)} />
@@ -98,7 +98,7 @@ export default function SampleReadOnlyPage() {
           </section>
 
           <section className="go-card">
-            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><Wrench size={19} className="text-[#e2646a]" /> Equipo y punto de medida</h2>
+            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><Wrench size={19} className="text-go-accent-text" /> Equipo y punto de medida</h2>
             <dl className="space-y-3 text-sm">
               <Detail label="Equipo" value={equipment ? [equipment.codigo_equipo || equipment.codigo, equipment.nombre].filter(Boolean).join(' · ') : '—'} />
               <Detail label="Punto de medida" value={valueOrDash(sample.punto_muestreo?.nombre)} icon={<MapPin size={14} />} />
@@ -109,7 +109,7 @@ export default function SampleReadOnlyPage() {
           </section>
 
           <section className="go-card lg:col-span-2">
-            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><FlaskConical size={19} className="text-[#e2646a]" /> Pruebas asignadas ({assignedTests.length})</h2>
+            <h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><FlaskConical size={19} className="text-go-accent-text" /> Pruebas asignadas ({assignedTests.length})</h2>
             {assignedTests.length ? (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[620px] text-left text-sm">
@@ -120,7 +120,7 @@ export default function SampleReadOnlyPage() {
             ) : <p className="text-sm text-[#969ca6]">No hay pruebas asignadas a esta muestra.</p>}
           </section>
 
-          {sample.atributos_tecnicos?.length ? <section className="go-card lg:col-span-2"><h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><Gauge size={19} className="text-[#e2646a]" /> Datos técnicos</h2><div className="grid grid-cols-1 gap-3 md:grid-cols-2">{sample.atributos_tecnicos.map((attribute) => <Detail key={attribute.id || `${attribute.campo_tecnico}-${attribute.catalogo}`} label={technicalAttributeLabel(attribute)} value={attribute.desconocido ? 'No especificado' : valueOrDash(attribute.item_nombre || attribute.item_info?.nombre || attribute.item)} />)}</div></section> : null}
+          {sample.atributos_tecnicos?.length ? <section className="go-card lg:col-span-2"><h2 className="mb-5 flex items-center gap-2 text-lg font-semibold text-white"><Gauge size={19} className="text-go-accent-text" /> Datos técnicos</h2><div className="grid grid-cols-1 gap-3 md:grid-cols-2">{sample.atributos_tecnicos.map((attribute) => <Detail key={attribute.id || `${attribute.campo_tecnico}-${attribute.catalogo}`} label={technicalAttributeLabel(attribute)} value={attribute.desconocido ? 'No especificado' : valueOrDash(attribute.item_nombre || attribute.item_info?.nombre || attribute.item)} />)}</div></section> : null}
         </div>
       </div>
     </div>

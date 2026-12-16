@@ -17,7 +17,8 @@ export default function SessionExpiredModal({ isOpen, onClose }) {
     >
       <div
         style={{
-          background: 'white',
+          background: 'var(--go-surface)',
+          border: '1px solid var(--go-border)',
           padding: '2rem',
           borderRadius: '12px',
           textAlign: 'center',
@@ -30,7 +31,7 @@ export default function SessionExpiredModal({ isOpen, onClose }) {
           Sesión expirada
         </h2>
 
-        <p style={{ marginBottom: '1.5rem', color: '#4a5568' }}>
+        <p style={{ marginBottom: '1.5rem', color: 'var(--go-text-soft)' }}>
           Tu sesión ha expirado. Inicia sesión nuevamente para continuar.
         </p>
 
@@ -48,7 +49,7 @@ export default function SessionExpiredModal({ isOpen, onClose }) {
             fontWeight: 'bold',
           }}
         >
-          Ir al login
+          Iniciar sesión
         </button>
       </div>
     </div>

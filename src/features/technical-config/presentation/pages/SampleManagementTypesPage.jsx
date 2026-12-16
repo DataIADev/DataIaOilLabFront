@@ -302,7 +302,7 @@ export default function SampleManagementTypesPage() {
               { id: 'name', label: 'Nombre', mobileTitle: true, render: (item) => <b>{item.nombre}</b> },
               { id: 'days', label: 'Días', render: (item) => `${item.dias_habiles ?? 0} hábiles / ${item.dias_calendario ?? 0} calendario` },
               { id: 'visibility', label: 'Visibilidad', render: (item) => getCompaniesLabel(item) },
-              { id: 'status', label: 'Estado', render: (item) => item.deleted_at || !item.activo ? <span className={styles.badgeRed}>Inactivo</span> : <span className={styles.badgeGreen}>Activo</span> },
+              { id: 'status', label: 'Estado', render: (item) => item.deleted_at || !item.activo ? <span className={styles.badgeInactive}>Inactivo</span> : <span className={styles.badgeGreen}>Activo</span> },
               { id: 'acciones', label: 'Acciones', sortable: false, mobileActions: true, render: (item) => <OverflowMenu items={[{ label: 'Editar', icon: Pencil, onClick: () => edit(item) }, item.deleted_at || !item.activo ? { label: 'Restaurar', icon: RefreshCw, onClick: () => restore(item) } : { label: 'Eliminar', icon: Trash2, danger: true, onClick: () => remove(item) }]} /> },
             ]}
           />

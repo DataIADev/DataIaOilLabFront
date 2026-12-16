@@ -1675,7 +1675,7 @@ function AsignacionPruebasPage() {
 
                 <button
                   type="button"
-                  className="btn red"
+                  className="btn primaryAction"
                   disabled={!usePredefined || !selectedBundleId}
                   onClick={() => applyBundle(selectedBundleId)}
                 >
@@ -2005,7 +2005,7 @@ function AsignacionPruebasPage() {
               </div>
 
               <div className="underTableActions">
-                <button type="button" className="btn red" onClick={() => setRows((prev) => [...prev, createRow()])}>
+                <button type="button" className="btn primaryAction" onClick={() => setRows((prev) => [...prev, createRow()])}>
                   <Plus size={16} />
                   Agregar prueba
                 </button>
@@ -2169,7 +2169,7 @@ function AsignacionPruebasPage() {
 
                 <div className="criterionModalFooter">
                   <button type="button" className="btn secondary" onClick={() => setShowTemplateForm(false)}>Cancelar</button>
-                  <button type="button" className="btn red" disabled={savingTemplate} onClick={saveAsTemplate}>
+                  <button type="button" className="btn primaryAction" disabled={savingTemplate} onClick={saveAsTemplate}>
                     <Layers size={16} />
                     Guardar lote predefinido
                   </button>
@@ -2247,7 +2247,7 @@ function AsignacionPruebasPage() {
                   <button type="button" className="btn secondary" onClick={() => router.push('/configuracion-tecnica/unidades-condiciones')}>
                     Administrar unidades
                   </button>
-                  <button type="button" className="btn red" onClick={() => setResultConfigRowKey(null)}>Aplicar</button>
+                  <button type="button" className="btn primaryAction" onClick={() => setResultConfigRowKey(null)}>Aplicar</button>
                 </div>
               </section>
             </div>
@@ -2280,7 +2280,7 @@ function AsignacionPruebasPage() {
                 </div>
                 <div className="criterionModalFooter">
                   <button type="button" className="btn secondary" onClick={() => setAssignmentSampleId(null)}>Cerrar</button>
-                  <button type="button" className="btn red" onClick={() => editAssignmentsForSample(assignmentSampleId)}>
+                  <button type="button" className="btn primaryAction" onClick={() => editAssignmentsForSample(assignmentSampleId)}>
                     Editar conjunto de esta muestra
                   </button>
                 </div>
@@ -2366,7 +2366,7 @@ function AsignacionPruebasPage() {
                   ) : <p className="emptyModal">Esta prueba es informativa o no tiene límites evaluables.</p>}
                 </div>
                 <div className="criterionModalFooter">
-                  <button type="button" className="btn red" onClick={() => setInfoRowKey(null)}>Entendido</button>
+                  <button type="button" className="btn primaryAction" onClick={() => setInfoRowKey(null)}>Entendido</button>
                 </div>
               </section>
             </div>
@@ -2499,7 +2499,7 @@ function AsignacionPruebasPage() {
 
               <div className="criterionModalFooter">
                 <button type="button" className="btn secondary" onClick={cancelCriterionModal}>Cancelar</button>
-                <button type="button" className="btn red" onClick={applyCriterionModal}>
+                <button type="button" className="btn primaryAction" onClick={applyCriterionModal}>
                   <CheckCircle2 size={17} />
                   Aplicar criterio
                 </button>
@@ -2513,7 +2513,7 @@ function AsignacionPruebasPage() {
             <Save size={18} />
             Guardar borrador
           </button>
-          <button type="button" className="btn red big" disabled={saving} onClick={() => saveAssignment('confirmada')}>
+          <button type="button" className="btn primaryAction big" disabled={saving} onClick={() => saveAssignment('confirmada')}>
             <CheckCircle2 size={18} />
             Confirmar asignación
           </button>
@@ -2609,7 +2609,7 @@ function AsignacionPruebasPage() {
           cursor: not-allowed;
         }
 
-        .btn.red {
+        .btn.primaryAction {
           background: var(--go-accent);
           border-color: var(--go-accent);
           box-shadow: 0 10px 24px rgba(var(--go-accent-rgb),.18);
@@ -2623,7 +2623,7 @@ function AsignacionPruebasPage() {
         .btn.linkish {
           background: transparent;
           border-color: transparent;
-          color: #ff575d;
+          color: var(--go-accent-text);
           text-decoration: underline;
         }
 
@@ -2729,7 +2729,7 @@ function AsignacionPruebasPage() {
 
         .lockedLot.action {
           cursor: pointer;
-          color: #fecaca;
+          color: var(--go-accent-text);
           border-color: rgba(var(--go-accent-rgb),.45);
         }
 
@@ -3341,9 +3341,9 @@ function AsignacionPruebasPage() {
           width: 34px;
           height: 34px;
           border-radius: 8px;
-          border: 1px solid rgba(239,68,68,.35);
-          color: var(--go-accent-text);
-          background: rgba(127,29,29,.22);
+          border: 1px solid var(--go-border);
+          color: var(--go-text-soft);
+          background: var(--go-surface-raised);
           display: grid;
           place-items: center;
           cursor: pointer;

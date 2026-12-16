@@ -17,7 +17,7 @@
 }
 
 .logoutButton {
-  background-color: #d9534f;
+  background-color: var(--go-accent);
   color: white;
   border: none;
   padding: 8px 12px;
@@ -27,7 +27,7 @@
 }
 
 .logoutButton:hover {
-  background-color: #c9302c;
+  background-color: var(--go-accent-hover);
 }
 
   .container {

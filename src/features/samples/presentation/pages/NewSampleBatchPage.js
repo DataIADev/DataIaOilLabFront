@@ -1510,7 +1510,7 @@ const MuestraRow = ({
             <Copy size={16} />
           </button>
 
-          <button onClick={() => removeMuestra(index)} className="p-2 rounded-lg bg-red-900/60 hover:bg-red-800 text-red-200" title="Eliminar muestra">
+          <button onClick={() => removeMuestra(index)} className="p-2 rounded-lg bg-go-elevated text-go-muted hover:bg-red-900/60 hover:text-red-200 focus-visible:text-red-200" title="Eliminar muestra">
             <Trash2 size={16} />
           </button>
         </div>

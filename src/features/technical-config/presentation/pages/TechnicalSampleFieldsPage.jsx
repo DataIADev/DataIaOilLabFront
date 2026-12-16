@@ -339,7 +339,7 @@ export default function TechnicalSampleFieldsPage() {
                 { id: 'tipo_muestra', label: 'Tipo', minWidth: 110 },
                 { id: 'catalogo', label: 'Catálogo', minWidth: 170, render: (field) => getCatalogName(field) },
                 { id: 'uso', label: 'Uso', sortable: false, minWidth: 170, render: (field) => <>{field.obligatorio ? 'Obligatorio' : 'Opcional'}<br /><small>{field.permite_desconocido ? 'Permite desconocido' : 'No permite desconocido'}</small></> },
-                { id: 'activo', label: 'Estado', minWidth: 100, render: (field) => <span className={field.activo ? styles.badgeGreen : styles.badgeRed}>{field.activo ? 'Activo' : 'Inactivo'}</span> },
+                { id: 'activo', label: 'Estado', minWidth: 100, render: (field) => <span className={field.activo ? styles.badgeGreen : styles.badgeInactive}>{field.activo ? 'Activo' : 'Inactivo'}</span> },
                 { id: 'acciones', label: 'Acciones', sortable: false, mobileActions: true, minWidth: 110, render: (field) => <div className={styles.actions}><button type="button" className={`${styles.btn} ${styles.secondary}`} onClick={() => edit(field)} title="Editar"><Edit3 size={15} /></button><button type="button" className={`${styles.btn} ${styles.danger}`} onClick={() => deactivate(field)} title="Desactivar"><Trash2 size={15} /></button></div> },
               ]}
             />

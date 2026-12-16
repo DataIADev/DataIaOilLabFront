@@ -540,7 +540,7 @@ function CreateCompany() {
           align-items: flex-start;
           border: 1px solid rgba(var(--go-accent-rgb),.28);
           background: rgba(var(--go-accent-rgb),.075);
-          color: #ffe1e3;
+          color: var(--go-text-soft);
           padding: 15px 17px;
           border-radius: 10px;
           margin-bottom: 20px;

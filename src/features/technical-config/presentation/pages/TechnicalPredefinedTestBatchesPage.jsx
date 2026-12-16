@@ -411,7 +411,7 @@ export default function TechnicalPredefinedTestBatchesPage() {
                   id: 'activo',
                   label: 'Estado',
                   width: 110,
-                  render: (bundle) => <span className={bundle.activo !== false ? styles.badgeGreen : styles.badgeRed}>{bundle.activo !== false ? 'Activo' : 'Inactivo'}</span>,
+                  render: (bundle) => <span className={bundle.activo !== false ? styles.badgeGreen : styles.badgeInactive}>{bundle.activo !== false ? 'Activo' : 'Inactivo'}</span>,
                 },
                 {
                   id: 'acciones',

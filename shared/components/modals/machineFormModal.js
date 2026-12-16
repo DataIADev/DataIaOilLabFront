@@ -119,7 +119,7 @@ const MachineFormModal = ({ onClose, onSave }) => {
           <button
             type="button"
             onClick={onClose}
-            style={{ ...buttonStyle, color: '#f44336' }}
+            style={{ ...buttonStyle, color: 'var(--go-text-soft)' }}
           >
             CANCELAR
           </button>

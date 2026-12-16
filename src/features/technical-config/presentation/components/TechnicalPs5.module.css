@@ -129,7 +129,7 @@
 
 .guideStep strong { color: #fff; font-size: 14px; }
 .guideStep span { color: #aeb6c4; font-size: 13px; line-height: 1.35; }
-.guideArrow { align-self: center; color: #ef4444; font-size: 22px; font-weight: 700; }
+.guideArrow { align-self: center; color: var(--go-accent-text); font-size: 22px; font-weight: 700; }
 
 .settingsList {
   width: min(1080px, 100%);
@@ -425,14 +425,14 @@
 }
 
 .inactivePill {
-  background: rgba(239, 35, 42, .12);
-  color: #ffd2d4;
+  background: var(--go-surface-raised);
+  color: var(--go-text-soft);
 }
 
 .statusDot {
   width: 7px;
   height: 7px;
-  background: var(--go-accent);
+  background: currentColor;
   border-radius: 999px;
 }
 
@@ -464,7 +464,7 @@
   opacity: .48;
 }
 
-.dangerAction {
+.dangerAction:is(:hover, :focus-visible) {
   color: #ffafb2;
 }
 
@@ -802,8 +802,8 @@
   overflow-wrap: anywhere;
 }
 
-.redDotText {
-  color: #ef232a;
+.separatorDot {
+  color: var(--go-muted);
   margin: 0 12px;
 }
 
@@ -900,7 +900,7 @@
 }
 
 .comparisonRow b {
-  color: #f6c0c3;
+  color: var(--go-text-soft);
   font-weight: 500;
 }
 

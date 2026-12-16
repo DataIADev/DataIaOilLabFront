@@ -85,7 +85,7 @@ const DetailMachine = () => {
   }[event.accion] || event.detalle || event.accion);
 
   const sampleStatus = (sample) => {
-    if (sample.estado_operativo === 'invalidada') return { label: 'Invalidada', className: 'go-status-off' };
+    if (sample.estado_operativo === 'invalidada') return { label: 'Invalidada', className: 'go-badge go-badge-danger' };
     if (sample.is_revisado) return { label: 'Revisada', className: 'go-status-on' };
     if (sample.is_resultado_ingresado) return { label: 'Resultado cargado', className: 'go-badge go-badge-warning' };
     if (sample.is_ingresado) return { label: 'En laboratorio', className: 'go-badge go-badge-warning' };

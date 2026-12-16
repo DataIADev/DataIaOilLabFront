@@ -865,7 +865,7 @@ function ResultEntryPage() {
           {excelPreview.valid ? (
             <>
               <span>Los valores ya están visibles. Revíselos antes de guardarlos.</span>
-              <button type="button" className="btn red compact" onClick={applyExcel} disabled={excelLoading}>
+              <button type="button" className="btn primaryAction compact" onClick={applyExcel} disabled={excelLoading}>
                 Guardar {excelPreview.rows_valid || 0} valores como borradores
               </button>
             </>
@@ -1058,7 +1058,7 @@ function ResultEntryPage() {
                   <Save size={16} />
                   Guardar borrador
                 </button>
-                <button type="button" className="btn red" onClick={() => saveResult()} disabled={saving || !currentFormComplete}>
+                <button type="button" className="btn primaryAction" onClick={() => saveResult()} disabled={saving || !currentFormComplete}>
                   <ClipboardCheck size={16} />
                   {selectedTestIsInvalidated ? 'Confirmar corrección' : 'Confirmar resultado'}
                 </button>
@@ -1268,7 +1268,7 @@ function ResultEntryPage() {
         .excelMenuTitle {
           display: block;
           padding: 8px 10px 5px;
-          color: #fca5a5;
+          color: var(--go-accent-text);
           font-size: 12px;
         }
 
@@ -1288,7 +1288,7 @@ function ResultEntryPage() {
           cursor: pointer;
         }
 
-        .btn.red {
+        .btn.primaryAction {
           background: var(--go-accent);
           border-color: var(--go-accent);
         }
@@ -1369,7 +1369,7 @@ function ResultEntryPage() {
 
         .lockedLot.action {
           cursor: pointer;
-          color: #fecaca;
+          color: var(--go-accent-text);
           border-color: rgba(var(--go-accent-rgb),.45);
         }
 
@@ -1491,7 +1491,7 @@ function ResultEntryPage() {
         }
 
         .sampleHeader {
-          color: #f87171;
+          color: var(--go-accent-text);
           font-weight: 900;
           font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
           padding: 4px 2px;

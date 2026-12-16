@@ -542,7 +542,7 @@ const LotesMuestrasPage = () => {
           border: 1px solid #333; border-radius: 12px; box-shadow: none;
         }
         .hero-card { padding: 14px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: flex-end; }
-        .eyebrow { margin: 0 0 8px; color: #f87171; letter-spacing: .16em; text-transform: uppercase; font-size: 12px; font-weight: 900; }
+        .eyebrow { margin: 0 0 8px; color: var(--go-accent-text); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; font-weight: 900; }
         h1 { font-size: clamp(30px, 4vw, 42px); margin: 0; }
         .hero-text { color: #c6c6c6; margin: 10px 0 0; max-width: 760px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -557,7 +557,7 @@ const LotesMuestrasPage = () => {
         .ghost-btn.teal { background: rgba(15,118,110,.72); border-color: rgba(45,212,191,.35); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
         .summary-card { padding: 12px 14px; display: flex; gap: 14px; align-items: center; }
-        .summary-icon { width: 48px; height: 48px; border-radius: 15px; background: rgba(var(--go-accent-rgb),.14); border: 1px solid rgba(var(--go-accent-rgb),.34); display: grid; place-items: center; color: #f87171; }
+        .summary-icon { width: 48px; height: 48px; border-radius: 15px; background: rgba(var(--go-accent-rgb),.14); border: 1px solid rgba(var(--go-accent-rgb),.34); display: grid; place-items: center; color: var(--go-accent-text); }
         .summary-card p { margin: 0; color: #a3a3a3; font-size: 14px; }
         .summary-card h3 { margin: 4px 0 0; font-size: 32px; }
         .filters-card { padding: 12px 14px; display: grid; grid-template-columns: 2fr repeat(4, minmax(0,1fr)) auto; gap: 14px; align-items: end; }
@@ -586,7 +586,7 @@ const LotesMuestrasPage = () => {
         .active-row { background: rgba(var(--go-accent-rgb),.08); box-shadow: inset 0 0 0 1px rgba(var(--go-accent-rgb),.28); }
         .radio-select { width: 18px; height: 18px; border-radius: 999px; border: 2px solid #6b7280; background: transparent; }
         .radio-active { border-color: var(--go-accent); box-shadow: inset 0 0 0 4px var(--go-accent); }
-        .strong { color: #fca5a5; }
+        .strong { color: var(--go-accent-text); }
         .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
         .table-row strong { display: block; }
         .table-row small { display: block; color: #a3a3a3; margin-top: 4px; }

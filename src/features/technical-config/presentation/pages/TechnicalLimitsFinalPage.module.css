@@ -192,7 +192,7 @@
 }
 .sourceGrid .selectedSource {
   border-color: var(--go-accent);
-  box-shadow: inset 2px 0 #ef2b32;
+  box-shadow: inset 2px 0 var(--go-accent);
 }
 .checkGrid {
   display: grid;
@@ -289,10 +289,10 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid #763139;
+  border: 1px solid var(--go-border);
   border-radius: 6px;
-  background: #32191d;
-  color: #ff6b73;
+  background: var(--go-surface-raised);
+  color: var(--go-text-soft);
 }
 .weightGrid {
   display: grid;
@@ -613,8 +613,8 @@
   color: #c4c8d0;
 }
 .disabledBadge {
-  border-color: #6d4b4d;
-  color: #db999d;
+  border-color: var(--go-border);
+  color: var(--go-text-soft);
 }
 .versionTableWrap,
 .historyTableWrap {
@@ -1144,7 +1144,7 @@
   overflow-wrap: anywhere;
 }
 .comparisonRow b {
-  color: #f2c4c4;
+  color: var(--go-text-soft);
   overflow-wrap: anywhere;
 }
 @media (max-width: 1000px) {
