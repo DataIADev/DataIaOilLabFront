@@ -17,7 +17,7 @@ import {
 import { toast } from 'react-toastify';
 
 import Modal from '@shared/ui/Modal';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 import { machinesService } from '@features/machines/infrastructure/machinesService';
 import { sampleBatchesService } from '@features/samples/infrastructure/sampleBatchesService';
 import { assetTreeService } from '../../infrastructure/assetTreeService';
@@ -230,7 +230,7 @@ function SamplingPointActivityModal({ open, point, onClose }) {
   }, [open, point?.id]);
 
   return <Modal open={Boolean(open && point)} onClose={onClose} title={`Actividad · ${point?.nombre || ''}`} size="lg" footer={<button type="button" className="go-button" onClick={onClose}>Cerrar</button>}>
-    {loading ? <div className="py-6"><GlobalOilLoader /></div> : null}
+    {loading ? <div className="py-6"><DataiaLoader /></div> : null}
     {!loading && !events.length ? <p className="m-0 text-sm text-go-muted">Aún no hay cambios registrados para este punto desde la activación de trazabilidad.</p> : null}
     {!loading && events.length ? <ol className="m-0 grid list-none gap-3 p-0">{events.map((event) => <li key={event.id} className="rounded-md border border-go-border bg-black/10 p-3">
       <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm text-go-text">{event.detalle || event.accion}</strong><time className="text-xs text-go-muted">{event.creado_en ? new Date(event.creado_en).toLocaleString('es-CO') : 'Sin fecha'}</time></div>
@@ -441,7 +441,7 @@ function OrganizePointModal({ open, point, machine, onClose, onSaved }) {
           <option value="">Seleccione un lote de esta máquina</option>
           {batches.map((batch) => <option key={batch.id} value={batch.id}>{batch.id} · {batch.cliente_nombre || 'Sin cliente'} ({batch.muestras_coincidentes ?? batch.total_muestras} coinciden)</option>)}
         </select>
-        {loading ? <GlobalOilLoader label="Cargando estructura de activos..." /> : null}
+        {loading ? <DataiaLoader label="Cargando estructura de activos..." /> : null}
         {!loading && batchId ? (
           <div className="max-h-72 overflow-auto rounded-md border border-go-border bg-go-deep p-2">
             {samples.map((sample) => (

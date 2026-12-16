@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { CalendarDays, Clock3, Droplets, Gauge, RefreshCw, Save, Wrench } from 'lucide-react';
 import { toast } from 'react-toastify';
 
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 
 import DynamicSampleTechnicalFields, {
   buildDynamicAttributesPayload,
@@ -206,7 +206,7 @@ export default function EditSamplePage() {
   if (loading) {
     return (
       <div style={{ minHeight: 'calc(100vh - var(--go-topbar-height, 58px))', display: 'grid', placeItems: 'center', padding: '32px' }}>
-        <GlobalOilLoader label="Cargando muestra..." />
+        <DataiaLoader label="Cargando muestra..." />
       </div>
     );
   }
@@ -328,7 +328,7 @@ export default function EditSamplePage() {
 
         .sampleEdit .kicker {
           margin: 0 0 7px;
-          color: var(--go-accent, #ef2b32);
+          color: var(--go-accent);
           font-size: 11px;
           font-weight: 850;
           letter-spacing: .18em;
@@ -555,7 +555,7 @@ export default function EditSamplePage() {
         }
 
         .sampleEdit .segmented button.active {
-          background: var(--go-accent, #ef2b32);
+          background: var(--go-accent);
           color: #fff;
         }
 
@@ -606,14 +606,14 @@ export default function EditSamplePage() {
 
         .sampleEdit .save {
           min-width: 178px;
-          border-color: var(--go-accent, #ef2b32);
-          background: var(--go-accent, #ef2b32);
+          border-color: var(--go-accent);
+          background: var(--go-accent);
           color: #fff;
         }
 
         .sampleEdit .save:hover:not(:disabled) {
-          background: var(--go-accent-hover, #d9232a);
-          border-color: var(--go-accent-hover, #d9232a);
+          background: var(--go-accent-hover);
+          border-color: var(--go-accent-hover);
         }
 
         .sampleEdit .save:disabled {
@@ -680,7 +680,7 @@ export default function EditSamplePage() {
           gap: 4px;
           padding: 11px 12px;
           border: 1px solid var(--go-border-soft, rgba(255,255,255,.065));
-          border-left: 2px solid var(--go-accent, #ef2b32);
+          border-left: 2px solid var(--go-accent);
           border-radius: 7px;
           background: #202328;
         }

@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 
 import DataTable from '@shared/ui/DataTable';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 import { labBatchEntriesService } from '@features/samples/infrastructure/labBatchEntriesService';
 import PageHeader from '@shared/ui/PageHeader';
 import MetricStrip from '@shared/ui/MetricStrip';
@@ -212,7 +212,7 @@ const LaboratorioLotesPage = () => {
   };
 
   const availableColumns = [
-    { id: 'id', label: 'LOTE', minWidth: 130, render: (row) => <span className="font-mono font-bold text-red-400">{row.id}</span> },
+    { id: 'id', label: 'LOTE', minWidth: 130, render: (row) => <span className="font-mono font-bold text-go-accent-text">{row.id}</span> },
     { id: 'cliente_nombre', label: 'CLIENTE', minWidth: 220, render: (row) => (
       <div>
         <p className="font-semibold text-white">{row.cliente_nombre || '-'}</p>
@@ -235,7 +235,7 @@ const LaboratorioLotesPage = () => {
   ];
 
   const entryColumns = [
-    { id: 'lote', label: 'LOTE', minWidth: 130, render: (row) => <span className="font-mono font-bold text-red-400">{row.lote}</span> },
+    { id: 'lote', label: 'LOTE', minWidth: 130, render: (row) => <span className="font-mono font-bold text-go-accent-text">{row.lote}</span> },
     { id: 'cliente', label: 'CLIENTE', minWidth: 220, render: (row) => <span>{row.lote_info?.cliente_nombre || '-'}</span> },
     { id: 'fecha_recepcion', label: 'FECHA RECEPCIÓN', minWidth: 180, render: (row) => <span>{formatDate(row.fecha_recepcion)}</span> },
     { id: 'usuario', label: 'RECIBIDO POR', minWidth: 180, render: (row) => <span>{row.usuario_recepcion_nombre || '-'}</span> },
@@ -287,7 +287,7 @@ const LaboratorioLotesPage = () => {
               {selectedLote ? (
                 <div className="input-dark flex items-center font-bold">{selectedLote}</div>
               ) : (
-                <button type="button" className="input-dark text-left text-red-200 border-red-500/40" onClick={() => router.push('/muestras/lotes')}>
+                <button type="button" className="input-dark text-left text-go-accent-text border-go-accent/40" onClick={() => router.push('/muestras/lotes')}>
                   Seleccione un lote desde lotes
                 </button>
               )}
@@ -322,12 +322,12 @@ const LaboratorioLotesPage = () => {
 
         {!isReceptionMode ? <section className="go-card p-0 overflow-hidden">
           <div className="p-5 border-b border-white/[0.07]"><h2 className="text-xl font-bold">Lotes disponibles para ingreso</h2></div>
-          {loading ? <div className="p-10"><GlobalOilLoader label="Cargando lotes disponibles..." /></div> : filteredAvailable.length ? <DataTable columns={availableColumns} data={filteredAvailable} /> : <div className="p-10 text-center text-gray-400">{search.trim() ? 'No hay lotes que coincidan con la búsqueda.' : 'No hay lotes pendientes de ingreso.'}</div>}
+          {loading ? <div className="p-10"><DataiaLoader label="Cargando lotes disponibles..." /></div> : filteredAvailable.length ? <DataTable columns={availableColumns} data={filteredAvailable} /> : <div className="p-10 text-center text-gray-400">{search.trim() ? 'No hay lotes que coincidan con la búsqueda.' : 'No hay lotes pendientes de ingreso.'}</div>}
         </section> : null}
 
         {!isReceptionMode ? <section className="go-card p-0 overflow-hidden">
           <div className="p-5 border-b border-white/[0.07]"><h2 className="text-xl font-bold">Historial de ingresos</h2></div>
-          {loading ? <div className="p-10"><GlobalOilLoader label="Cargando ingresos de laboratorio..." /></div> : filteredEntries.length ? <DataTable columns={entryColumns} data={filteredEntries} /> : <div className="p-10 text-center text-gray-400">{search.trim() ? 'No hay ingresos que coincidan con la búsqueda.' : 'Todavía no hay ingresos registrados.'}</div>}
+          {loading ? <div className="p-10"><DataiaLoader label="Cargando ingresos de laboratorio..." /></div> : filteredEntries.length ? <DataTable columns={entryColumns} data={filteredEntries} /> : <div className="p-10 text-center text-gray-400">{search.trim() ? 'No hay ingresos que coincidan con la búsqueda.' : 'Todavía no hay ingresos registrados.'}</div>}
         </section> : null}
       </div>
 
@@ -338,7 +338,7 @@ const LaboratorioLotesPage = () => {
             <p className="mt-3 text-gray-300">El lote <strong>{selectedLote}</strong> y sus {selectedBatch?.total_muestras || 0} muestra(s) quedarán registrados en laboratorio.</p>
             <div className="mt-6 flex justify-end gap-3">
               <button type="button" className="px-4 py-3 rounded-lg border border-[#555]" onClick={() => setConfirmOpen(false)}>Cancelar</button>
-              <button type="button" className="px-4 py-3 rounded-lg bg-red-600 font-semibold" onClick={confirmEntry}>Ingresar lote</button>
+              <button type="button" className="px-4 py-3 rounded-lg bg-go-accent font-semibold" onClick={confirmEntry}>Ingresar lote</button>
             </div>
           </section>
         </div>
@@ -346,7 +346,7 @@ const LaboratorioLotesPage = () => {
 
       <style jsx global>{`
         .input-dark { width: 100%; background: #17191c; border: 1px solid #444; color: white; border-radius: 0.5rem; padding: 0.75rem; outline: none; }
-        .input-dark:focus { border-color: #dc2626; box-shadow: 0 0 0 1px #dc2626; }
+        .input-dark:focus { border-color: var(--go-accent); box-shadow: 0 0 0 1px var(--go-accent); }
         .input-dark::placeholder { color: #777; }
         .input-dark:disabled { opacity: 0.6; cursor: not-allowed; }
         .action-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 0.5rem; color: white; transition: 0.15s ease; }
@@ -376,7 +376,7 @@ const SamplesPreview = ({ samples }) => {
         <div key={sample.id} className="p-4 hover:bg-[#222] transition">
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2">
             <div>
-              <p className="font-mono font-bold text-red-400">{sample.id}</p>
+              <p className="font-mono font-bold text-go-accent-text">{sample.id}</p>
               <p className="text-sm text-gray-300 capitalize">{sample.tipo_muestra} · {sample.condicion}</p>
             </div>
             <span className={`badge ${sample.is_ingresado ? 'bg-green-900/50 border-green-500/50 text-green-100' : 'bg-gray-800 border-gray-600 text-gray-200'}`}>
@@ -407,7 +407,7 @@ const Field = ({ label, children }) => (
 
 const SummaryCard = ({ icon: Icon, title, value }) => (
   <div className="bg-[#141518] border border-white/[0.07] rounded-lg p-4 flex items-center gap-3">
-    <div className="w-11 h-11 rounded-xl bg-red-600/15 border border-red-500/30 flex items-center justify-center text-red-400"><Icon size={22} /></div>
+    <div className="w-11 h-11 rounded-xl bg-go-accent/15 border border-go-accent/30 flex items-center justify-center text-go-accent-text"><Icon size={22} /></div>
     <div><p className="text-gray-400 text-sm">{title}</p><p className="text-2xl font-bold text-white">{value}</p></div>
   </div>
 );

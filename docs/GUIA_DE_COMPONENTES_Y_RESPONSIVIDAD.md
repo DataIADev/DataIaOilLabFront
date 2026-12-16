@@ -18,7 +18,7 @@ Una vista no debe crear su propio lenguaje visual. Debe componerse con las primi
 | Acción secundaria | `go-ghost` |
 | Acción destructiva | `go-danger` |
 | Error que bloquea la pantalla | `AppErrorState` |
-| Carga general | `GlobalOilLoader` |
+| Carga general | `DataiaLoader` |
 
 ## Navegación
 

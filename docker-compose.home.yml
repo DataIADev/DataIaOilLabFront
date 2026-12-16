@@ -1,18 +1,18 @@
 
 services:
   frontend:
-    image: globaloil-home-frontend:latest
+    image: dataialab-home-frontend:latest
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: https://globaloil.luismolinatest.com/api
-        NEXT_PUBLIC_FRONTEND_URL: https://globaloil.luismolinatest.com/
-    container_name: globaloil-frontend
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Defina NEXT_PUBLIC_API_URL}
+        NEXT_PUBLIC_FRONTEND_URL: ${NEXT_PUBLIC_FRONTEND_URL:?Defina NEXT_PUBLIC_FRONTEND_URL}
+    container_name: dataialab-frontend
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_API_URL: https://globaloil.luismolinatest.com/api
-      NEXT_PUBLIC_FRONTEND_URL: https://globaloil.luismolinatest.com/
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Defina NEXT_PUBLIC_API_URL}
+      NEXT_PUBLIC_FRONTEND_URL: ${NEXT_PUBLIC_FRONTEND_URL:?Defina NEXT_PUBLIC_FRONTEND_URL}
     ports:
       - "127.0.0.1:13000:3000"
     restart: unless-stopped

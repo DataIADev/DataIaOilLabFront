@@ -6,7 +6,7 @@ import { ArrowDownToLine, Check, ChevronDown, ChevronLeft, ChevronRight, FileUp,
 import { toast } from 'react-toastify';
 import { dynamicTechnicalConfigService as api } from '../../infrastructure/dynamicTechnicalConfigService';
 import { normalizeList, slugify, buildErrorMessage } from '../components/technicalConfigUtils';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 import PaginationBar from '@shared/ui/PaginationBar';
 import styles from './TechnicalLimitsFinalPage.module.css';
 
@@ -864,7 +864,7 @@ export default function TechnicalLimitsFinalPage({ initialMode = 'list', initial
       <header className={styles.header}><div><h1>{editing ? 'Crear nueva versión de límites' : 'Nueva configuración de límites'}</h1></div><p>{editing ? 'La versión consultada se usa como base; al guardar se conservará intacta y se publicará una versión nueva.' : 'La estructura viene de la prueba. Cada campo define su propio origen de límite.'}</p></header>
       <nav className={styles.steps} style={{ gridTemplateColumns: `repeat(${STEPS.length}, 1fr)` }}>{STEPS.map((name, index) => <button key={name} className={index === step ? styles.activeStep : index < step ? styles.doneStep : ''} onClick={() => goToStep(index)}><span>{index < step ? <Check size={16} /> : index + 1}</span>{name}</button>)}</nav>
       <section className={styles.panel}>
-        {loading && <GlobalOilLoader label="Cargando configuración de límites..." />}
+        {loading && <DataiaLoader label="Cargando configuración de límites..." />}
         {!loading && step === 0 && <TestStep tests={tests} selected={test} onSelect={selectTest} />}
         {!loading && step === 1 && <StructureTable fields={fields} />}
         {!loading && step === 2 && <SourceMapStep fields={fields} catalogs={catalogs} selectedCatalogs={selectedCatalogs} setSelectedCatalogs={setSelectedCatalogs} updateField={updateField} />}
@@ -924,7 +924,7 @@ function ListPage({ loading, sources, onChanged }) {
     <main className={styles.page}>
       <header className={styles.header}><div><h1>Límites por prueba</h1><p>Administre la versión vigente e historial sin cambiar contratos ya asignados.</p></div><Link href="/configuracion-tecnica/limites/create" className={styles.primary}><Plus size={18} /> Nueva configuración</Link></header>
       <section className={styles.panel}>
-        {loading ? <GlobalOilLoader label="Cargando límites configurados..." /> : <>
+        {loading ? <DataiaLoader label="Cargando límites configurados..." /> : <>
           <div className={styles.versionTableWrap}>
             <table className={styles.versionTable}>
               <thead><tr><th>Prueba</th><th>Versión vigente</th><th>Configuración</th><th>Pruebas vinculadas a esta versión</th><th>Historial</th><th aria-label="Acciones" /></tr></thead>

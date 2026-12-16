@@ -214,13 +214,13 @@ export default function OperationalDashboardPage() {
       <style jsx global>{`
         .opPage { min-height: 100vh; padding: 34px 44px; color: #fff; background: #171717; }
         .hero { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 20px; border-bottom: 1px solid #30333b; padding-bottom: 18px; }
-        .eyebrow { color: #ff3045; text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: 12px; }
+        .eyebrow { color: var(--go-accent-text); text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: 12px; }
         .opPage h1 { font-size: 34px; margin: 8px 0 6px; font-weight: 600; }
         .opPage p { color: #c7cbd4; margin: 0; font-size: 16px; max-width: 720px; }
         .heroActions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
         .opPage button { font: inherit; }
-        .ghostBtn, .redBtn, .actionBtn { border: 1px solid #3a3d45; color: #fff; background: #202228; border-radius: 7px; padding: 12px 16px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; cursor: pointer; }
-        .redBtn { background: #ff283d; border-color: #ff283d; }
+        .ghostBtn, .primaryBtn, .actionBtn { border: 1px solid #3a3d45; color: #fff; background: #202228; border-radius: 7px; padding: 12px 16px; display: inline-flex; align-items: center; gap: 8px; font-weight: 800; cursor: pointer; }
+        .primaryBtn { background: var(--go-accent); border-color: var(--go-accent); }
         .statsGrid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
         .statCard { text-align: left; min-height: 94px; border: 1px solid #30333b; background: #202126; color: #fff; border-radius: 8px; padding: 14px; cursor: pointer; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; }
         .statCard span:not(.statIcon) { color: #c7cbd4; font-weight: 700; }
@@ -232,7 +232,7 @@ export default function OperationalDashboardPage() {
         .statCard.ok .statIcon, .pill.ok { background: rgba(34, 197, 94, .16); color: #64d98d; }
         .tabs { display: flex; gap: 8px; border-bottom: 1px solid #2f3238; margin: 18px 0; }
         .tabs button { background: transparent; color: #aeb4c0; border: 0; padding: 14px 18px; border-bottom: 3px solid transparent; cursor: pointer; font-weight: 800; }
-        .tabs button.active { color: #fff; border-color: #ff283d; }
+        .tabs button.active { color: #fff; border-color: var(--go-accent); }
         .panel { border: 1px solid #30333b; border-radius: 8px; background: #1d1e23; padding: 18px; }
         .panelTitle { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
         .panelTitle h2, .panel h2 { margin: 0; font-size: 22px; font-weight: 600; }
@@ -245,7 +245,7 @@ export default function OperationalDashboardPage() {
         .pill { display: inline-flex; border-radius: 999px; padding: 6px 10px; font-weight: 900; }
         .pill.muted { background: #2b2d33; color: #b8bec8; }
         .progressLine { height: 8px; background: #111216; border-radius: 999px; overflow: hidden; width: 130px; }
-        .progressLine i { display: block; height: 100%; background: #ff3045; }
+        .progressLine i { display: block; height: 100%; background: var(--go-accent); }
         .actionBtn { padding: 9px 12px; }
         .alertList { display: grid; gap: 10px; }
         .alertItem { width: 100%; border: 1px solid #333741; background: #202126; color: #fff; border-radius: 8px; padding: 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; text-align: left; cursor: pointer; }

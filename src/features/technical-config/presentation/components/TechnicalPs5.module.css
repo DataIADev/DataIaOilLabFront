@@ -45,13 +45,13 @@
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  background: #ef232a;
+  background: var(--go-accent);
   color: white;
   font-weight: 900;
 }
 
-.logoOil {
-  color: #ef232a;
+.logoAccent {
+  color: var(--go-accent-text);
 }
 
 .backButton {
@@ -164,7 +164,7 @@
   bottom: 16px;
   width: 4px;
   border-radius: 20px;
-  background: #ef232a;
+  background: var(--go-accent);
   box-shadow: none;
 }
 
@@ -277,8 +277,8 @@
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: #ef232a;
-  box-shadow: 0 0 0 3px rgba(239,35,42,.12);
+  border-color: var(--go-accent);
+  box-shadow: 0 0 0 3px rgba(var(--go-accent-rgb),.12);
 }
 
 .buttonPrimary,
@@ -298,9 +298,9 @@
 }
 
 .buttonPrimary {
-  border: 1px solid #ef232a;
+  border: 1px solid var(--go-accent);
   color: #fff;
-  background: #ef232a;
+  background: var(--go-accent);
   box-shadow: none;
 }
 
@@ -373,7 +373,7 @@
 }
 
 .linearTable tbody tr.selected td:first-child {
-  border-left: 4px solid #ef232a;
+  border-left: 4px solid var(--go-accent);
 }
 
 .selected {
@@ -432,7 +432,7 @@
 .statusDot {
   width: 7px;
   height: 7px;
-  background: #ef232a;
+  background: var(--go-accent);
   border-radius: 999px;
 }
 
@@ -534,7 +534,7 @@
 }
 
 .field label b {
-  color: #ef232a;
+  color: var(--go-accent-text);
 }
 
 .helpText {
@@ -593,7 +593,7 @@
 }
 
 .subNav button.active {
-  color: #ef232a;
+  color: var(--go-accent-text);
   font-weight: 700;
 }
 
@@ -604,7 +604,7 @@
   right: 0;
   bottom: -1px;
   height: 3px;
-  background: #ef232a;
+  background: var(--go-accent);
 }
 
 .topSummary {

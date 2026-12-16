@@ -26,7 +26,7 @@ export default function SessionExpiredModal({ isOpen, onClose }) {
           boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
         }}
       >
-        <h2 style={{ color: '#e53e3e', marginBottom: '1rem' }}>
+        <h2 style={{ color: 'var(--go-text)', marginBottom: '1rem' }}>
           Sesión expirada
         </h2>
 
@@ -38,7 +38,7 @@ export default function SessionExpiredModal({ isOpen, onClose }) {
           type="button"
           onClick={onClose}
           style={{
-            background: '#e53e3e',
+            background: 'var(--go-accent)',
             color: 'white',
             border: 'none',
             padding: '0.75rem 1.5rem',

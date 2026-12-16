@@ -7,7 +7,7 @@ import { resolveHomeRoute } from '@features/auth/application/homeRoute';
 import Sidebar from './Sidebar/Sidebar';
 import Topbar from './Topbar/Topbar';
 
-const DESKTOP_SIDEBAR_KEY = 'globaloil.sidebar.open.v2';
+const DESKTOP_SIDEBAR_KEY = 'dataialab.sidebar.open.v2';
 
 export default function AppLayout({ children }) {
   const { user, hasPermission } = useAuth();

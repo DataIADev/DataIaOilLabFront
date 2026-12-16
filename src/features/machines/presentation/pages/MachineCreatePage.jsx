@@ -243,7 +243,7 @@ const CreateMachine = () => {
               {/* Empresa */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-white">
-                  Empresa <span className="text-red-500">*</span>
+                  Empresa <span className="text-go-accent-text">*</span>
                 </label>
                 <select
                   name="empresa"
@@ -251,7 +251,7 @@ const CreateMachine = () => {
                   onChange={handleChange}
                   required
                   disabled={currentUser && !(currentUser.role === 'GLOBAL' || currentUser.is_superuser || currentUser.is_staff)}
-                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors"
                 >
                   <option value="" className="text-gray-400">Seleccionar empresa</option>
                   {companies.map((company) => (
@@ -265,7 +265,7 @@ const CreateMachine = () => {
               {/* Carpeta Destino */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-white">
-                  Carpeta destino <span className="text-red-500">*</span>
+                  Carpeta destino <span className="text-go-accent-text">*</span>
                 </label>
                 <select
                   name="carpeta"
@@ -273,7 +273,7 @@ const CreateMachine = () => {
                   onChange={handleChange}
                   required
                   disabled={!formData.empresa}
-                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="" className="text-gray-400">
                     {formData.empresa ? 'Seleccionar carpeta' : 'Primero seleccione una empresa'}
@@ -288,7 +288,7 @@ const CreateMachine = () => {
               {/* Nombre */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-white">
-                  Nombre de la máquina <span className="text-red-500">*</span>
+                  Nombre de la máquina <span className="text-go-accent-text">*</span>
                 </label>
                 <input
                   type="text"
@@ -296,7 +296,7 @@ const CreateMachine = () => {
                   value={formData.nombre}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors"
                   placeholder="Nombre de la máquina"
                 />
               </div>
@@ -304,7 +304,7 @@ const CreateMachine = () => {
               {/* Código de equipo - MEJORADO */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-white">
-                  Código de equipo <span className="text-red-500">*</span>
+                  Código de equipo <span className="text-go-accent-text">*</span>
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -313,7 +313,7 @@ const CreateMachine = () => {
                     value={formData.codigo_equipo}
                     onChange={handleChange}
                     required
-                    className="flex-1 px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                    className="flex-1 px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors"
                     placeholder="Código de la máquina"
                     pattern="[A-Za-z0-9]{3,}-[A-Za-z0-9]{3,}"
                     title="Formato: ABC-123 (mínimo 3 caracteres, guión, mínimo 3 caracteres)"
@@ -339,7 +339,7 @@ const CreateMachine = () => {
                   value={formData.descripcion}
                   onChange={handleChange}
                   rows={4}
-                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors"
                   placeholder="Descripción detallada de la máquina y sus características técnicas"
                 />
               </div>
@@ -354,7 +354,7 @@ const CreateMachine = () => {
                   name="numero_serie"
                   value={formData.numero_serie}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors"
+                  className="w-full px-4 py-3 bg-[#292929] border border-[#444] rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors"
                   placeholder="Ingrese el número de serie"
                 />
               </div>
@@ -374,7 +374,7 @@ const CreateMachine = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+                className="px-6 py-3 bg-go-accent text-white rounded-lg hover:bg-go-accent-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
               >
                 {loading ? (
                   <>

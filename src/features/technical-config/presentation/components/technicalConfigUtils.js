@@ -62,8 +62,8 @@ const colors = {
   borderStrong: '#353940',
   text: '#f3f4f6',
   muted: '#8d939c',
-  red: '#ef2b32',
-  redSoft: 'rgba(239,43,50,.08)',
+  accent: 'var(--go-accent)',
+  dangerSoft: 'rgba(228,93,101,.08)',
   green: 'rgba(79,181,122,.08)',
   greenBorder: 'rgba(79,181,122,.25)',
 };
@@ -100,7 +100,7 @@ export const styles = {
     padding: '0 0 12px',
     fontSize: 13,
     fontWeight: active ? 700 : 550,
-    borderBottom: active ? `2px solid ${colors.red}` : '2px solid transparent',
+    borderBottom: active ? `2px solid ${colors.accent}` : '2px solid transparent',
   }),
   hero: {
     display: 'flex',
@@ -211,9 +211,9 @@ export const styles = {
   },
   button: {
     minHeight: 40,
-    border: `1px solid ${colors.red}`,
+    border: `1px solid ${colors.accent}`,
     borderRadius: 7,
-    background: colors.red,
+    background: colors.accent,
     color: colors.text,
     fontWeight: 650,
     fontSize: 13,
@@ -243,8 +243,8 @@ export const styles = {
     cursor: 'pointer',
   },
   error: {
-    background: colors.redSoft,
-    border: '1px solid rgba(239,43,50,.25)',
+    background: colors.dangerSoft,
+    border: '1px solid rgba(228,93,101,.25)',
     color: '#f3b5b8',
     borderRadius: 8,
     padding: 12,

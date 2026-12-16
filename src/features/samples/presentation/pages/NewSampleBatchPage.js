@@ -1252,7 +1252,7 @@ const NuevoLoteMuestrasPage = () => {
                   type="button"
                   onClick={() => handleTipoClienteChange("registrado")}
                   className={`flex-1 px-4 py-3 text-sm font-semibold ${
-                    form.tipo_cliente === "registrado" ? "bg-red-600 text-white" : "text-gray-300 hover:bg-[#333]"
+                    form.tipo_cliente === "registrado" ? "bg-go-accent text-white" : "text-gray-300 hover:bg-[#333]"
                   }`}
                 >
                   Cliente registrado
@@ -1263,7 +1263,7 @@ const NuevoLoteMuestrasPage = () => {
                   onClick={() => handleTipoClienteChange("ocasional")}
                   disabled={!isGlobalUser()}
                   className={`flex-1 px-4 py-3 text-sm font-semibold ${
-                    form.tipo_cliente === "ocasional" ? "bg-red-600 text-white" : "text-gray-300 hover:bg-[#333]"
+                    form.tipo_cliente === "ocasional" ? "bg-go-accent text-white" : "text-gray-300 hover:bg-[#333]"
                   } ${!isGlobalUser() ? "hidden" : ""}`}
                 >
                   Cliente ocasional
@@ -1351,7 +1351,7 @@ const NuevoLoteMuestrasPage = () => {
             </div>
 
             {samplesInputMode === "manual" && (
-              <button onClick={addMuestra} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg font-semibold">
+              <button onClick={addMuestra} className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-go-accent hover:bg-go-accent-hover rounded-lg font-semibold">
                 <Plus size={16} />
                 Agregar muestra
               </button>
@@ -1363,7 +1363,7 @@ const NuevoLoteMuestrasPage = () => {
               type="button"
               onClick={() => setSamplesInputMode("manual")}
               className={`flex-1 px-4 py-3 rounded-lg font-semibold transition ${
-                samplesInputMode === "manual" ? "bg-red-600 text-white" : "text-gray-300 hover:bg-[#333]"
+                samplesInputMode === "manual" ? "bg-go-accent text-white" : "text-gray-300 hover:bg-[#333]"
               }`}
             >
               Ingreso manual
@@ -1372,7 +1372,7 @@ const NuevoLoteMuestrasPage = () => {
               type="button"
               onClick={() => setSamplesInputMode("excel")}
               className={`flex-1 px-4 py-3 rounded-lg font-semibold transition ${
-                samplesInputMode === "excel" ? "bg-red-600 text-white" : "text-gray-300 hover:bg-[#333]"
+                samplesInputMode === "excel" ? "bg-go-accent text-white" : "text-gray-300 hover:bg-[#333]"
               }`}
             >
               Ingreso masivo por Excel
@@ -1460,8 +1460,8 @@ const NuevoLoteMuestrasPage = () => {
         }
 
         .input-dark:focus {
-          border-color: #dc2626;
-          box-shadow: 0 0 0 1px #dc2626;
+          border-color: var(--go-accent);
+          box-shadow: 0 0 0 1px var(--go-accent);
         }
 
         .input-dark::placeholder { color: #777; }
@@ -1498,7 +1498,7 @@ const MuestraRow = ({
     <div className="border border-white/[0.07] rounded-xl bg-[#222] overflow-visible">
       <div className="flex items-center justify-between px-4 py-3 bg-[#2f2f2f] border-b border-[#3a3a3a] rounded-t-xl">
         <div className="flex items-center gap-3">
-          <span className="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold">{index + 1}</span>
+          <span className="w-8 h-8 rounded-full bg-go-accent flex items-center justify-center font-bold">{index + 1}</span>
           <div>
             <p className="font-semibold">Muestra {index + 1}</p>
             <p className="text-xs text-gray-400">{isAceite ? "Aceite" : "Grasa"} · {muestra.condicion === "nueva" ? "Nueva" : "Usada"}</p>
@@ -1542,8 +1542,8 @@ const MuestraRow = ({
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <Field label="Identificación del equipo">
                 <div className="inline-flex w-fit overflow-hidden rounded-md border border-gray-600 bg-[#111]">
-                  <button type="button" onClick={() => updateMuestra(index, "equipo_modo", "catalogo")} className={`px-3 py-2 text-sm font-semibold ${muestra.equipo_modo !== "manual" ? "bg-red-600 text-white" : "text-gray-300"}`}>Equipo registrado</button>
-                  <button type="button" onClick={() => updateMuestra(index, "equipo_modo", "manual")} className={`px-3 py-2 text-sm font-semibold ${muestra.equipo_modo === "manual" ? "bg-red-600 text-white" : "text-gray-300"}`}>Identificación manual</button>
+                  <button type="button" onClick={() => updateMuestra(index, "equipo_modo", "catalogo")} className={`px-3 py-2 text-sm font-semibold ${muestra.equipo_modo !== "manual" ? "bg-go-accent text-white" : "text-gray-300"}`}>Equipo registrado</button>
+                  <button type="button" onClick={() => updateMuestra(index, "equipo_modo", "manual")} className={`px-3 py-2 text-sm font-semibold ${muestra.equipo_modo === "manual" ? "bg-go-accent text-white" : "text-gray-300"}`}>Identificación manual</button>
                 </div>
               </Field>
               {muestra.equipo_modo !== "manual" ? <Field label="Máquina"><select value={muestra.referencia_equipo} onChange={(e) => updateMuestra(index, "referencia_equipo", e.target.value)} className="input-dark"><option value="">Seleccione máquina</option>{maquinasFiltradas.map((machine) => <option key={machine.id} value={machine.id}>{machine.codigo_equipo || machine.nombre}</option>)}</select></Field> : <Field label="Máquina / identificación manual"><input value={muestra.equipo_placa} onChange={(e) => updateMuestra(index, "equipo_placa", e.target.value)} className="input-dark" placeholder="Identificación de la máquina" /></Field>}

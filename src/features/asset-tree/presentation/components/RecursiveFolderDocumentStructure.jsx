@@ -11,7 +11,7 @@ import { machinesService } from '@features/machines/infrastructure/machinesServi
 import { sampleBatchesService } from '@features/samples/infrastructure/sampleBatchesService';
 import { useAuth } from '@features/auth/presentation/context/AuthContext';
 import OverflowMenu from '@shared/ui/OverflowMenu';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 
 const ModalContext = createContext({ onHide: () => {} });
 function Modal({ show, onHide, size, children }) {
@@ -482,7 +482,7 @@ const OrganizePointModal = ({ show, point, machine, onHide, onSaved }) => {
           <option value="">Seleccione un lote de esta maquina</option>
           {batches.map((batch) => <option key={batch.id} value={batch.id}>{batch.id} · {batch.cliente_nombre || 'Sin cliente'} ({batch.muestras_coincidentes ?? batch.total_muestras} coinciden)</option>)}
         </select>
-        {loading && <div className="mt-3"><GlobalOilLoader label="Cargando estructura de activos..." /></div>}
+        {loading && <div className="mt-3"><DataiaLoader label="Cargando estructura de activos..." /></div>}
         {!loading && batchId && <div className="mt-3 max-h-64 overflow-auto rounded-lg border border-white/[0.06] bg-[#151719] p-2">
           {samples.map((sample) => <label key={sample.id} className="flex items-center gap-3 border-b border-white/[0.07] p-2 last:border-0">
             <input type="checkbox" checked={selected.includes(sample.id)} onChange={(e) => setSelected((items) => e.target.checked ? [...items, sample.id] : items.filter((id) => id !== sample.id))} />

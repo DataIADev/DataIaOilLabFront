@@ -53,8 +53,8 @@
   cursor: pointer;
 }
 .primary {
-  border-color: #f52631;
-  background: #f52631;
+  border-color: var(--go-accent);
+  background: var(--go-accent);
   font-weight: 700;
 }
 .primary:disabled {
@@ -130,11 +130,11 @@
 }
 .steps .current {
   color: #fff;
-  border-color: #ef2932;
+  border-color: var(--go-accent);
 }
 .steps .current i {
-  background: #ef2932;
-  border-color: #ef2932;
+  background: var(--go-accent);
+  border-color: var(--go-accent);
 }
 .steps .done {
   color: #68d895;
@@ -191,7 +191,7 @@
   color: #a9adb6;
 }
 .sourceGrid .selectedSource {
-  border-color: #f02a34;
+  border-color: var(--go-accent);
   box-shadow: inset 2px 0 #ef2b32;
 }
 .checkGrid {
@@ -580,8 +580,8 @@
   margin: 0;
 }
 .selected {
-  border-color: #f52631;
-  box-shadow: inset 3px 0 #f52631;
+  border-color: var(--go-accent);
+  box-shadow: inset 3px 0 var(--go-accent);
 }
 .cardActions {
   display: flex;
@@ -743,7 +743,7 @@
 .historyTable tr:last-child td { border-bottom: 0; }
 .activeStep {
   color: #fff !important;
-  border-color: #ef2932 !important;
+  border-color: var(--go-accent) !important;
 }
 .activeStep span {
   display: grid;
@@ -751,7 +751,7 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #ef2932;
+  background: var(--go-accent);
   color: #fff;
 }
 .doneStep {

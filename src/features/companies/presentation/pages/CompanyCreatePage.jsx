@@ -184,7 +184,7 @@ function CreateCompany() {
                   name="nombre"
                   value={formData.nombre}
                   onChange={handleChange}
-                  placeholder="Ej. Mineros S.A."
+                  placeholder="Ej. Taller Nébora"
                   required
                 />
               </label>
@@ -377,7 +377,7 @@ function CreateCompany() {
         }
 
         .kicker {
-          color: #ef232a;
+          color: var(--go-accent-text);
           text-transform: uppercase;
           letter-spacing: .35em;
           font-size: 12px;
@@ -477,7 +477,7 @@ function CreateCompany() {
         }
 
         .field b {
-          color: #ef232a;
+          color: var(--go-accent-text);
         }
 
         input,
@@ -494,8 +494,8 @@ function CreateCompany() {
 
         input:focus,
         select:focus {
-          border-color: #ef232a;
-          box-shadow: 0 0 0 3px rgba(239,35,42,.13);
+          border-color: var(--go-accent);
+          box-shadow: 0 0 0 3px rgba(var(--go-accent-rgb),.13);
         }
 
         .toggleLine {
@@ -518,7 +518,7 @@ function CreateCompany() {
           width: 18px;
           height: 18px;
           min-height: 18px;
-          accent-color: #ef232a;
+          accent-color: var(--go-accent);
           margin-top: 3px;
         }
 
@@ -538,8 +538,8 @@ function CreateCompany() {
           display: flex;
           gap: 13px;
           align-items: flex-start;
-          border: 1px solid rgba(239,35,42,.28);
-          background: rgba(239,35,42,.075);
+          border: 1px solid rgba(var(--go-accent-rgb),.28);
+          background: rgba(var(--go-accent-rgb),.075);
           color: #ffe1e3;
           padding: 15px 17px;
           border-radius: 10px;
@@ -588,8 +588,8 @@ function CreateCompany() {
         .buttonPrimary {
           background: var(--go-accent);
           color: #fff;
-          border: 1px solid #ef232a;
-          box-shadow: 0 16px 32px rgba(239,35,42,.18);
+          border: 1px solid var(--go-accent);
+          box-shadow: 0 16px 32px rgba(var(--go-accent-rgb),.18);
         }
 
         .buttonSecondary {

@@ -84,7 +84,7 @@ const EditCompany = () => {
   if (initialLoad) {
     return (
       <div className="min-h-screen bg-[#1A1A1A] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-500"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-go-accent"></div>
       </div>
     );
   }
@@ -122,7 +122,7 @@ const EditCompany = () => {
                 {/* Nombre */}
                 <div>
                   <label htmlFor="nombre" className="block text-sm font-medium text-gray-300 mb-2">
-                    Nombre <span className="text-red-500">*</span>
+                    Nombre <span className="text-go-accent-text">*</span>
                   </label>
                   <input
                     type="text"
@@ -131,7 +131,7 @@ const EditCompany = () => {
                     value={formData.nombre}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors duration-200"
                     placeholder="Ingrese el nombre de la compañía"
                   />
                 </div>
@@ -139,7 +139,7 @@ const EditCompany = () => {
                 {/* NIT */}
                 <div>
                   <label htmlFor="nit" className="block text-sm font-medium text-gray-300 mb-2">
-                    NIT <span className="text-red-500">*</span>
+                    NIT <span className="text-go-accent-text">*</span>
                   </label>
                   <input
                     type="text"
@@ -148,7 +148,7 @@ const EditCompany = () => {
                     value={formData.nit}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors duration-200"
                     placeholder="Ingrese el NIT de la compañía"
                   />
                 </div>
@@ -165,7 +165,7 @@ const EditCompany = () => {
                   name="direccion"
                   value={formData.direccion}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                  className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors duration-200"
                   placeholder="Ingrese la dirección de la compañía"
                 />
               </div>
@@ -183,7 +183,7 @@ const EditCompany = () => {
                     name="telefono"
                     value={formData.telefono}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors duration-200"
                     placeholder="Ingrese el teléfono de contacto"
                   />
                 </div>
@@ -199,7 +199,7 @@ const EditCompany = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-3 py-2 border border-[#424242] rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent transition-colors duration-200"
                     placeholder="Ingrese el email de contacto"
                   />
                 </div>
@@ -213,7 +213,7 @@ const EditCompany = () => {
                   name="is_active"
                   checked={formData.is_active}
                   onChange={handleChange}
-                  className="w-4 h-4 text-red-500 bg-gray-700 border-[#424242] rounded focus:ring-red-500 focus:ring-2"
+                  className="w-4 h-4 text-go-accent-text bg-gray-700 border-[#424242] rounded focus:ring-go-accent focus:ring-2"
                 />
                 <label htmlFor="is_active" className="ml-2 text-sm font-medium text-gray-300">
                   Compañía activa
@@ -240,7 +240,7 @@ const EditCompany = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center justify-center"
+                  className="px-6 py-2 bg-go-accent text-white rounded-lg hover:bg-go-accent-hover transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-medium flex items-center justify-center"
                 >
                   {loading ? (
                     <>
@@ -270,7 +270,7 @@ const EditCompany = () => {
             <div>
               <h3 className="text-sm font-medium text-white">Información importante</h3>
               <p className="text-sm text-gray-400 mt-1">
-                Los campos marcados con <span className="text-red-500">*</span> son obligatorios. 
+                Los campos marcados con <span className="text-go-accent-text">*</span> son obligatorios.
                 Al desactivar una compañía, esta ya no estará disponible para asignar a nuevos usuarios.
               </p>
             </div>

@@ -240,7 +240,7 @@ export default function TechnicalPredefinedTestBatchesPage() {
                     className={styles.input}
                     value={meta.nombre}
                     onChange={(e) => setMeta({ ...meta, nombre: e.target.value })}
-                    placeholder="Ej. Rutina mensual dragas"
+                    placeholder="Ej. Rutina mensual de equipos"
                     required
                   />
                 </label>
@@ -445,7 +445,7 @@ export default function TechnicalPredefinedTestBatchesPage() {
         .formSectionHeader { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
         .formSectionHeader h3 { margin: 0 0 3px; font-size: 15px; color: #f4f4f5; }
         .formSectionHeader p { margin: 0; color: #9197a1; font-size: 12px; line-height: 1.45; }
-        .stepNumber, .detailIndex { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: 0 0 auto; background: rgba(239,35,42,.1); border: 1px solid rgba(239,35,42,.28); color: #ff7075; font-size: 12px; font-weight: 800; }
+        .stepNumber, .detailIndex { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; flex: 0 0 auto; background: rgba(var(--go-accent-rgb),.1); border: 1px solid rgba(var(--go-accent-rgb),.28); color: var(--go-accent-text); font-size: 12px; font-weight: 800; }
         .metaGrid { display: grid; grid-template-columns: minmax(260px,.8fr) minmax(360px,1.2fr); gap: 14px; align-items: start; }
         .compactTextarea { min-height: 76px !important; resize: vertical; }
         .assignmentGrid { display: grid; grid-template-columns: minmax(220px,.7fr) minmax(260px,.9fr) minmax(340px,1.2fr); gap: 14px; align-items: stretch; }

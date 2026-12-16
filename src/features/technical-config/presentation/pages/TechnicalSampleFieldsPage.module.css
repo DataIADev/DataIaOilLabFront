@@ -84,10 +84,10 @@
   height: 30px;
   flex: 0 0 30px;
   place-items: center;
-  border: 1px solid rgba(239, 35, 42, 0.38);
+  border: 1px solid rgba(var(--go-accent-rgb), 0.38);
   border-radius: 8px;
-  color: #ff7378;
-  background: rgba(239, 35, 42, 0.1);
+  color: var(--go-accent-text);
+  background: rgba(var(--go-accent-rgb), 0.1);
   font-size: 13px;
   font-weight: 750;
 }
@@ -185,8 +185,8 @@
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: rgba(239, 35, 42, 0.72);
-  box-shadow: 0 0 0 3px rgba(239, 35, 42, 0.1);
+  border-color: rgba(var(--go-accent-rgb), 0.72);
+  box-shadow: 0 0 0 3px rgba(var(--go-accent-rgb), 0.1);
 }
 
 .input::placeholder,
@@ -221,7 +221,7 @@
   height: 18px;
   margin: 1px 0 0;
   flex: 0 0 auto;
-  accent-color: #ef232a;
+  accent-color: var(--go-accent);
 }
 
 .toggleText {

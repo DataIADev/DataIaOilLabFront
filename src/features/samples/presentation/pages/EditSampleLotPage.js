@@ -239,7 +239,7 @@ const EditarLotePage = () => {
       </div>
       <style jsx global>{`
         .input-dark { width: 100%; background: #17191c; border: 1px solid #444; color: white; border-radius: 0.5rem; padding: 0.75rem; outline: none; }
-        .input-dark:focus { border-color: #dc2626; box-shadow: 0 0 0 1px #dc2626; }
+        .input-dark:focus { border-color: var(--go-accent); box-shadow: 0 0 0 1px var(--go-accent); }
       `}</style>
     </div>
   );

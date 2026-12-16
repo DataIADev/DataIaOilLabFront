@@ -93,8 +93,8 @@ function EditCompany() {
             </div>
           </div>
           <div className="go-form-grid">
-            <label>Nombre <span className="text-go-red">*</span><input name="nombre" value={formData.nombre} onChange={handleChange} required /></label>
-            <label>NIT <span className="text-go-red">*</span><input name="nit" value={formData.nit} onChange={handleChange} required /></label>
+            <label>Nombre <span className="text-go-accent">*</span><input name="nombre" value={formData.nombre} onChange={handleChange} required /></label>
+            <label>NIT <span className="text-go-accent">*</span><input name="nit" value={formData.nit} onChange={handleChange} required /></label>
             <label className="go-span-2">Dirección<input name="direccion" value={formData.direccion} onChange={handleChange} /></label>
             <label>Teléfono<input name="telefono" value={formData.telefono} onChange={handleChange} /></label>
             <label>Correo<input type="email" name="email" value={formData.email} onChange={handleChange} /></label>
@@ -108,7 +108,7 @@ function EditCompany() {
                   <p>Una empresa inactiva no estará disponible para nuevas asignaciones.</p>
                 </div>
                 <label className="!flex-row items-center gap-3 !text-sm !font-medium">
-                  <input className="!h-4 !min-h-0 !w-4 accent-[var(--go-red)]" type="checkbox" name="is_active" checked={formData.is_active} onChange={handleChange} />
+                  <input className="!h-4 !min-h-0 !w-4 accent-[var(--go-accent)]" type="checkbox" name="is_active" checked={formData.is_active} onChange={handleChange} />
                   Empresa activa
                 </label>
               </div>

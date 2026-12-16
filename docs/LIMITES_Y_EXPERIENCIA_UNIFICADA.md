@@ -33,7 +33,7 @@ la interfaz pueda presentarlos de esa forma.
 - No se agregan botones genéricos `Recargar`. Las vistas cargan al entrar y se
   actualizan después de guardar, eliminar o restaurar. Un `Reintentar` solo
   procede dentro de un error recuperable.
-- Para cargas nuevas se usa `GlobalOilLoader`; no usar texto aislado
+- Para cargas nuevas se usa `DataiaLoader`; no usar texto aislado
   `Cargando...`.
 - En menos de 1280px la navegación es drawer superpuesto. Las vistas no deben
   asumir el ancho del sidebar ni imponer un ancho fijo al contenido.

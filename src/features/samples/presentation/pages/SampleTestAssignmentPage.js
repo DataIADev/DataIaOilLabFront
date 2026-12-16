@@ -2610,9 +2610,9 @@ function AsignacionPruebasPage() {
         }
 
         .btn.red {
-          background: #ef232a;
-          border-color: #ef232a;
-          box-shadow: 0 10px 24px rgba(239,35,42,.18);
+          background: var(--go-accent);
+          border-color: var(--go-accent);
+          box-shadow: 0 10px 24px rgba(var(--go-accent-rgb),.18);
         }
 
         .btn.secondary {
@@ -2651,9 +2651,9 @@ function AsignacionPruebasPage() {
           border-radius: 50%;
           display: grid;
           place-items: center;
-          background: rgba(239,35,42,.14);
-          border: 1px solid rgba(239,35,42,.45);
-          color: #ff6369;
+          background: rgba(var(--go-accent-rgb),.14);
+          border: 1px solid rgba(var(--go-accent-rgb),.45);
+          color: var(--go-accent-text);
         }
 
         .lotSelectWrap label,
@@ -2696,8 +2696,8 @@ function AsignacionPruebasPage() {
         .field select:focus,
         .editorRow input:focus,
         .editorRow select:focus {
-          border-color: #ef232a;
-          box-shadow: 0 0 0 2px rgba(239,35,42,.14);
+          border-color: var(--go-accent);
+          box-shadow: 0 0 0 2px rgba(var(--go-accent-rgb),.14);
         }
 
         .searchMini {
@@ -2730,7 +2730,7 @@ function AsignacionPruebasPage() {
         .lockedLot.action {
           cursor: pointer;
           color: #fecaca;
-          border-color: rgba(239,35,42,.45);
+          border-color: rgba(var(--go-accent-rgb),.45);
         }
 
         .lotInfo strong,
@@ -2793,7 +2793,7 @@ function AsignacionPruebasPage() {
           width: 28px;
           height: 28px;
           border-radius: 8px;
-          background: #ef232a;
+          background: var(--go-accent);
           display: grid;
           place-items: center;
           font-weight: 950;
@@ -2836,7 +2836,7 @@ function AsignacionPruebasPage() {
 
         input[type="checkbox"],
         input[type="radio"] {
-          accent-color: #ef232a;
+          accent-color: var(--go-accent);
         }
 
         .tableEditor {
@@ -2885,7 +2885,7 @@ function AsignacionPruebasPage() {
         }
 
         .limitSwitch input:checked + .limitSwitchTrack {
-          background: #dc2832;
+          background: var(--go-accent);
         }
 
         .limitSwitch input:checked + .limitSwitchTrack span {
@@ -3080,7 +3080,7 @@ function AsignacionPruebasPage() {
         }
 
         .criterionModalButton.empty {
-          border-color: rgba(239, 35, 42, .65);
+          border-color: rgba(var(--go-accent-rgb), .65);
         }
 
         .criterionModalButton span {
@@ -3342,7 +3342,7 @@ function AsignacionPruebasPage() {
           height: 34px;
           border-radius: 8px;
           border: 1px solid rgba(239,68,68,.35);
-          color: #ff676d;
+          color: var(--go-accent-text);
           background: rgba(127,29,29,.22);
           display: grid;
           place-items: center;

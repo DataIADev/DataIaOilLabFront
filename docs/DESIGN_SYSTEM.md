@@ -1,6 +1,6 @@
-# Global Oil design system
+# DATAIA Lab design system
 
-The visual direction is a sober industrial/laboratory interface: restrained dark surfaces, compact controls, minimal decoration, and red reserved mainly for key actions and selection.
+Use dark surfaces and compact controls. Use DATAIA blue for actions, focus and selection. Reserve red for errors, critical states and destructive actions.
 
 ## Source of truth
 

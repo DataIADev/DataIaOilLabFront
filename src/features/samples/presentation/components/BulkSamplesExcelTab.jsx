@@ -179,7 +179,7 @@ const BulkSamplesExcelTab = ({ form, state, onStateChange, onUseRows }) => {
     <div className="space-y-5">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-[#222] border border-[#333] rounded-xl p-5 lg:col-span-1">
-          <div className="w-11 h-11 rounded-xl bg-red-600/20 text-red-300 flex items-center justify-center mb-4">
+          <div className="w-11 h-11 rounded-xl bg-go-accent/20 text-go-accent-text flex items-center justify-center mb-4">
             <FileSpreadsheet size={24} />
           </div>
           <h3 className="font-bold text-lg">1. Generar plantilla</h3>
@@ -190,7 +190,7 @@ const BulkSamplesExcelTab = ({ form, state, onStateChange, onUseRows }) => {
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 font-semibold"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-go-accent hover:bg-go-accent-hover disabled:opacity-50 font-semibold"
           >
             <Download size={18} />
             {downloading ? "Generando..." : "Descargar Excel"}
@@ -247,7 +247,7 @@ const BulkSamplesExcelTab = ({ form, state, onStateChange, onUseRows }) => {
               type="button"
               disabled={!selectedFile || uploading}
               onClick={handlePreview}
-              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-50 font-semibold"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-go-accent hover:bg-go-accent-hover disabled:opacity-50 font-semibold"
             >
               <RefreshCcw size={18} />
               {uploading ? "Validando..." : "Validar"}

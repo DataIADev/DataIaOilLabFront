@@ -160,7 +160,7 @@ const DetailMachine = () => {
         {/* Información Principal */}
         <div className="go-card mb-6">
           <div className="flex items-center gap-4 mb-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-red-500/20 bg-red-500/[0.08]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-go-accent/20 bg-go-accent/[0.08]">
               <Cpu size={24} className="text-white" />
             </div>
             <div>
@@ -250,7 +250,7 @@ const DetailMachine = () => {
         {machine.descripcion && (
           <div className="go-card mb-6">
             <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-              <FileText size={20} className="text-[#e2646a]" />
+              <FileText size={20} className="text-[#85bfff]" />
               Descripción
             </h3>
             <p className="text-[#969ca6] whitespace-pre-wrap">{machine.descripcion}</p>
@@ -260,14 +260,14 @@ const DetailMachine = () => {
         <section className="go-card mb-6">
           <div className="flex items-center justify-between gap-4 mb-4">
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-              <History size={20} className="text-[#e2646a]" /> Actividad del activo
+              <History size={20} className="text-[#85bfff]" /> Actividad del activo
             </h3>
             <span className="text-xs text-[#969ca6]">Últimos {activity.length} eventos</span>
           </div>
           {activity.length ? (
             <div className="space-y-3">
               {activity.map((event) => (
-                <div key={event.id} className="border-l-2 border-red-500/70 pl-3 py-1">
+                <div key={event.id} className="border-l-2 border-go-accent/70 pl-3 py-1">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="text-white font-medium text-sm">{formatActivity(event)}</p>
@@ -285,7 +285,7 @@ const DetailMachine = () => {
         {/* Muestras Asociadas */}
         <div className="go-card">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-            <Settings size={20} className="text-[#e2646a]" />
+            <Settings size={20} className="text-[#85bfff]" />
             Muestras Asociadas ({muestras.length})
           </h3>
           
@@ -299,7 +299,7 @@ const DetailMachine = () => {
               {muestras.map((muestra) => (
                 <div 
                   key={muestra.id} 
-                  className="border border-white/[0.07] rounded-lg p-4 hover:border-red-500 transition-colors cursor-pointer"
+                  className="border border-white/[0.07] rounded-lg p-4 hover:border-go-accent transition-colors cursor-pointer"
                   onClick={() => handleViewMuestra(muestra.id)}
                 >
                   <div className="flex justify-between items-center">
@@ -338,7 +338,7 @@ const DetailMachine = () => {
         {/* Estadísticas Rápidas */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
           <div className="rounded-lg border border-white/[0.07] bg-[#17191c] p-4 text-center">
-            <div className="text-2xl font-bold text-[#e2646a] mb-2">{muestras.length}</div>
+            <div className="text-2xl font-bold text-[#85bfff] mb-2">{muestras.length}</div>
             <div className="text-[#969ca6] text-sm">Total Muestras</div>
           </div>
           

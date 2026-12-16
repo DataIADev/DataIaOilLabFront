@@ -1,4 +1,5 @@
 import AppLayout from '../src/app/layout/AppLayout';
+import Head from 'next/head';
 import "react-toastify/dist/ReactToastify.css";
 
 import { useRouter } from "next/router";
@@ -7,7 +8,7 @@ import { AlertCircle, CheckCircle2, Info, XCircle } from 'lucide-react';
 import { AuthProvider, useAuth } from '@features/auth/presentation/context/AuthContext';
 import NativeSelectSearch from '@shared/ui/NativeSelectSearch';
 import AppErrorBoundary from '@shared/ui/AppErrorBoundary';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 import GlobalNavigationLoader from '@shared/ui/GlobalNavigationLoader';
 import AppDialogProvider from '@shared/ui/AppDialogProvider';
 import { useEffect } from 'react';
@@ -55,7 +56,7 @@ function ProtectedContent({ Component, pageProps }) {
   if (isLoading || !isAuthenticated()) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#111214]">
-        <GlobalOilLoader label="Verificando autenticación..." />
+        <DataiaLoader label="Verificando autenticación..." />
       </main>
     );
   }
@@ -74,6 +75,10 @@ export default function MyApp({ Component, pageProps }) {
   const isErrorPage = pageProps?.statusCode === 404;
   return (
     <AppDialogProvider>
+      <Head>
+        <title>DATAIA Lab</title>
+        <link rel="icon" type="image/svg+xml" href="/dataia.svg" />
+      </Head>
       <AppErrorBoundary>
       {!pathsWithoutDefaultLayout.includes(router.pathname) &&
         !isErrorPage ? (

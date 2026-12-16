@@ -338,7 +338,7 @@ export default function NativeSelectSearch() {
           color: #949aa3;
         }
         .go-searchable-select__search:focus-within {
-          box-shadow: inset 0 -1px 0 #f02b32;
+          box-shadow: inset 0 -1px 0 var(--go-accent);
           color: #c9cdd2;
         }
         .go-searchable-select__search input {
@@ -419,7 +419,7 @@ export default function NativeSelectSearch() {
           color: #fff;
           font-weight: 650;
         }
-        .go-searchable-select__option.is-selected svg { color: #ef2b33; flex: 0 0 auto; }
+        .go-searchable-select__option.is-selected svg { color: var(--go-accent-text); flex: 0 0 auto; }
         .go-searchable-select__option:disabled {
           opacity: .4;
           cursor: not-allowed;
@@ -437,7 +437,7 @@ export default function NativeSelectSearch() {
         .go-searchable-select__empty strong { color: #b9bec5; font-size: 12px; }
         .go-searchable-select__empty span { max-width: 260px; font-size: 10px; line-height: 1.4; }
         select[data-searchable-open="true"] {
-          outline: 2px solid rgba(239, 43, 50, .65) !important;
+          outline: 2px solid rgba(var(--go-accent-rgb), .65) !important;
           outline-offset: 1px;
         }
         @media (max-width: 640px) {

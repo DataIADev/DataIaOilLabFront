@@ -31,14 +31,13 @@ export default function UserMenu({ user }) {
   // `/users/me/` exposes empresa as a display string and the company profile
   // separately.  Support both shapes so the header never falls back to the
   // unrelated company label for a company user.
-  const rawCompanyName = user?.company?.name
+  const companyName = user?.company?.name
     || user?.company_name
     || user?.empresa?.name
     || user?.empresa_nombre
     || user?.profile?.empresa_nombre
     || (typeof user?.empresa === 'string' ? user.empresa : '')
-    || 'DATAIA Oil Lab';
-  const companyName = /^global\s*oil$/i.test(rawCompanyName) ? 'DATAIA Oil Lab' : rawCompanyName;
+    || 'DATAIA Engineering';
 
   return (
     <div className="relative" ref={dropdownRef}>

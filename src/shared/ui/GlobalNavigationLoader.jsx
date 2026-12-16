@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 
-import GlobalOilLoader from './GlobalOilLoader';
+import DataiaLoader from './DataiaLoader';
 
 const MIN_VISIBLE_MS = 220;
 
@@ -54,7 +54,7 @@ export default function GlobalNavigationLoader() {
     <div className="go-navigation-loader" role="presentation">
       <div className="go-navigation-loader__scrim" />
       <div className="go-navigation-loader__panel">
-        <GlobalOilLoader label="Cargando" />
+        <DataiaLoader label="Cargando" />
       </div>
     </div>
   );

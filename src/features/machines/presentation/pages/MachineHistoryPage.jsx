@@ -200,7 +200,7 @@ function TrendCard({ series, onOpenSample, canViewInterpretation }) {
             <XAxis dataKey="name" stroke="#aeb4c0" />
             <YAxis stroke="#aeb4c0" width={70} />
             {visibleLines.map((line, index) => {
-              const color = ['#ff3045', '#5ea8ff', '#d9a441', '#50bf87', '#ad7dff'][(pageStart + index) % 5];
+              const color = ['#85bfff', '#36c4b8', '#d9a441', '#50bf87', '#ad7dff'][(pageStart + index) % 5];
               return <Line key={line.id} type="monotone" dataKey={line.id} name={line.label} stroke={color} strokeWidth={2} connectNulls dot={(props) => {
                 const row = props.payload?.__samples?.[line.id];
                 if (!row) return null;
@@ -210,7 +210,7 @@ function TrendCard({ series, onOpenSample, canViewInterpretation }) {
           </LineChart>
         </ResponsiveContainer>
         <HistoryPointPopover point={selectedPoint} onClose={() => setSelectedPoint(null)} onOpenSample={onOpenSample} canViewInterpretation={canViewInterpretation} />
-        {series.lines.length > 1 ? <div className="trendLegend">{visibleLines.map((line, index) => <span key={line.id}><i style={{ background: ['#ff3045', '#5ea8ff', '#d9a441', '#50bf87', '#ad7dff'][(pageStart + index) % 5] }} />{line.label}</span>)}</div> : null}
+        {series.lines.length > 1 ? <div className="trendLegend">{visibleLines.map((line, index) => <span key={line.id}><i style={{ background: ['#85bfff', '#36c4b8', '#d9a441', '#50bf87', '#ad7dff'][(pageStart + index) % 5] }} />{line.label}</span>)}</div> : null}
         {totalLinePages > 1 ? (
           <nav className="trendLinePager" aria-label={`Puntos de medición de ${series.name}`}>
             <span>Comparando {pageStart + 1}–{Math.min(pageStart + LINES_PER_CHART_PAGE, series.lines.length)} de {series.lines.length} puntos</span>
@@ -717,7 +717,7 @@ export default function MachineHistoryPage() {
         .searchBox span { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 8px; height: 39px; border: 1px solid #353941; background: #121417; border-radius: 8px; padding: 0 10px; color: #929aa6; box-sizing: border-box; overflow: hidden; }
         .searchBox input { width: auto; border: 0; height: 37px; flex: 1; min-width: 0; padding: 0; background: transparent; box-shadow: none !important; overflow: hidden; text-overflow: ellipsis; }
         .invalidToggle { grid-column: 1 / -1; display: inline-flex; grid-template-columns: auto 1fr; align-items: center; justify-content: start; gap: 8px; color: #c8ced8; font-size: 12px; cursor: pointer; width: fit-content; }
-        .invalidToggle input { width: 16px; height: 16px; accent-color: #ff3045; }
+        .invalidToggle input { width: 16px; height: 16px; accent-color: var(--go-accent); }
 
         .historyPage .go-metric-strip { margin-bottom: 18px; border-top-color: #26292f; border-bottom-color: #26292f; }
         .historyPage .go-metric-value { font-size: 20px; }

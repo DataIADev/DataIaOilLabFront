@@ -108,7 +108,7 @@ export default function SecurityAuditPage() {
             columns={[
               { id: 'date', label: 'Fecha', minWidth: 170, render: (log) => log.created_at || log.fecha ? new Date(log.created_at || log.fecha).toLocaleString() : '-' },
               { id: 'actor', label: 'Actor', mobileTitle: true, render: (log) => <><strong>{log.actor_nombre || log.actor_email || 'Sistema'}</strong><span className={s.small}>{log.actor_email || log.target_user_email || ''}</span></> },
-              { id: 'company', label: 'Empresa', render: (log) => log.empresa_efectiva_nombre || 'Global / sin empresa asignada' },
+              { id: 'company', label: 'Empresa', render: (log) => log.empresa_efectiva_nombre || 'Sin empresa asignada' },
               { id: 'module', label: 'Módulo', render: (log) => log.module || log.modulo || '-' },
               { id: 'action', label: 'Acción', render: (log) => log.action || log.accion || '-' },
               { id: 'detail', label: 'Detalle', minWidth: 260, render: (log) => log.detail || log.detalle || log.message || '-' },
@@ -120,7 +120,7 @@ export default function SecurityAuditPage() {
             <div className={s.auditDetail}>
               <div><span>Acción</span><strong>{selectedLog?.action || selectedLog?.accion || '-'}</strong></div>
               <div><span>Actor</span><strong>{selectedLog?.actor_nombre || selectedLog?.actor_email || 'Sistema'}</strong></div>
-              <div><span>Empresa</span><strong>{selectedLog?.empresa_efectiva_nombre || 'Global / sin empresa asignada'}</strong></div>
+              <div><span>Empresa</span><strong>{selectedLog?.empresa_efectiva_nombre || 'Sin empresa asignada'}</strong></div>
               <div><span>Usuario afectado</span><strong>{selectedLog?.target_user_nombre || selectedLog?.target_user_email || '—'}</strong></div>
               <div><span>Dirección IP</span><strong>{selectedLog?.ip_address || 'No registrada'}</strong></div>
               <div className={s.auditDetailWide}><span>Detalle</span><strong>{selectedLog?.detail || selectedLog?.detalle || 'Sin detalle adicional.'}</strong></div>

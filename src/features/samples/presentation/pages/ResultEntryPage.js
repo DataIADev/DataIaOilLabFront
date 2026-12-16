@@ -1119,8 +1119,8 @@ function ResultEntryPage() {
           width: 54px;
           height: 54px;
           border: 5px solid rgba(255, 255, 255, .18);
-          border-top-color: #ef232a;
-          border-right-color: #ef232a;
+          border-top-color: var(--go-accent);
+          border-right-color: var(--go-accent);
           border-radius: 50%;
           animation: excelSpin .8s linear infinite;
         }
@@ -1289,8 +1289,8 @@ function ResultEntryPage() {
         }
 
         .btn.red {
-          background: #ef232a;
-          border-color: #ef232a;
+          background: var(--go-accent);
+          border-color: var(--go-accent);
         }
 
         .btn.secondary {
@@ -1370,7 +1370,7 @@ function ResultEntryPage() {
         .lockedLot.action {
           cursor: pointer;
           color: #fecaca;
-          border-color: rgba(239,35,42,.45);
+          border-color: rgba(var(--go-accent-rgb),.45);
         }
 
         .lotInfo .value.strong {
@@ -1513,8 +1513,8 @@ function ResultEntryPage() {
         }
 
         .testItem.active {
-          background: rgba(239,35,42,.12);
-          border-color: rgba(239,35,42,.5);
+          background: rgba(var(--go-accent-rgb),.12);
+          border-color: rgba(var(--go-accent-rgb),.5);
         }
 
         .testItem strong,

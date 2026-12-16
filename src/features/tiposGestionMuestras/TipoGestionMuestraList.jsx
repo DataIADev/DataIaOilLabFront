@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 
 import { sampleManagementTypesService } from '@features/samples/infrastructure/sampleManagementTypesService';
 import { getApiErrorMessage } from './apiErrors';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 
 const getCompaniesLabel = (item) => {
   if (item.aplica_a_todos) return 'Todas las empresas';
@@ -174,7 +174,7 @@ export default function TipoGestionMuestraList() {
 
               <tbody>
                 {loading ? (
-                  <tr><td colSpan="6"><GlobalOilLoader label="Cargando tipos de gestión..." /></td></tr>
+                  <tr><td colSpan="6"><DataiaLoader label="Cargando tipos de gestión..." /></td></tr>
                 ) : filtered.length === 0 ? (
                   <tr><td colSpan="6">No hay tipos de gestión registrados.</td></tr>
                 ) : (
@@ -232,16 +232,16 @@ const styles = `
 .tg-page { min-height: 100vh; background: #09090b; color: #f8fafc; padding: 34px; }
 .tg-shell { width: min(1440px, 100%); margin: 0 auto; }
 .tg-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 24px; }
-.tg-header p { color: #ff4545; text-transform: uppercase; letter-spacing: .18em; font-weight: 900; margin: 0 0 10px; font-size: 12px; }
+.tg-header p { color: var(--go-accent-text); text-transform: uppercase; letter-spacing: .18em; font-weight: 900; margin: 0 0 10px; font-size: 12px; }
 .tg-header h1 { font-size: clamp(30px, 5vw, 52px); margin: 0 0 10px; line-height: 1; }
 .tg-header span { color: #b7c7df; font-size: 17px; line-height: 1.6; }
 .tg-primary, .tg-secondary, .tg-mini, .tg-danger-icon { border: 0; cursor: pointer; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; gap: 9px; }
-.tg-primary { min-height: 54px; border-radius: 16px; padding: 0 22px; background: #ef2429; color: #fff; box-shadow: 0 18px 40px rgba(239,36,41,.18); }
+.tg-primary { min-height: 54px; border-radius: 16px; padding: 0 22px; background: var(--go-accent); color: #fff; box-shadow: 0 18px 40px rgba(var(--go-accent-rgb),.18); }
 .tg-secondary { min-height: 50px; border-radius: 16px; padding: 0 18px; background: #23242c; color: #fff; border: 1px solid #343640; }
 .tg-card { background: linear-gradient(180deg, #17181f, #111216); border: 1px solid #2b2d37; border-radius: 24px; padding: 26px; box-shadow: 0 22px 60px rgba(0,0,0,.25); }
 .tg-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 18px; }
 .tg-stat { background: linear-gradient(180deg,#17181f,#111216); border: 1px solid #2b2d37; border-radius: 22px; padding: 22px; display: grid; gap: 8px; }
-.tg-stat svg { color: #ff4545; }
+.tg-stat svg { color: var(--go-accent-text); }
 .tg-stat span { color: #9ca3af; }
 .tg-stat b { font-size: 34px; }
 .tg-toolbar { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: end; margin-bottom: 18px; }
@@ -249,9 +249,9 @@ const styles = `
 .tg-search { position: relative; }
 .tg-search svg { position: absolute; left: 15px; top: 18px; color: #9ca3af; }
 .tg-search input { width: 100%; min-height: 54px; border-radius: 16px; border: 1px solid #30323a; background: #090a0f; color: #fff; padding: 0 16px 0 44px; font-weight: 800; outline: none; }
-.tg-search input:focus { border-color: #ef2429; box-shadow: 0 0 0 4px rgba(239,36,41,.12); }
+.tg-search input:focus { border-color: var(--go-accent); box-shadow: 0 0 0 4px rgba(var(--go-accent-rgb),.12); }
 .tg-check { display: flex; gap: 10px; align-items: center; color: #e5e7eb; font-weight: 800; min-height: 50px; }
-.tg-check input { width: 18px; height: 18px; accent-color: #ef2429; }
+.tg-check input { width: 18px; height: 18px; accent-color: var(--go-accent); }
 .tg-table-wrap { overflow: auto; }
 .tg-table { width: 100%; min-width: 980px; border-collapse: collapse; }
 .tg-table th { color: #a1a1aa; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; text-align: left; padding: 16px; border-bottom: 1px solid #2b2d37; }

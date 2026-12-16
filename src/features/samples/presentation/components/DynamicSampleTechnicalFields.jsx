@@ -1,7 +1,7 @@
 import { AlertTriangle } from 'lucide-react';
 
 const inputClass =
-  'w-full rounded-lg border border-[#444] bg-[#292929] p-3 text-white outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 disabled:cursor-not-allowed disabled:opacity-60';
+  'w-full rounded-lg border border-[#444] bg-[#292929] p-3 text-white outline-none focus:border-go-accent focus:ring-1 focus:ring-go-accent disabled:cursor-not-allowed disabled:opacity-60';
 
 const normalizeText = (value) =>
   String(value ?? '')

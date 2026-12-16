@@ -16,8 +16,9 @@ module.exports = {
           border: '#30343a',
           muted: '#969ca6',
           text: '#f3f4f6',
-          red: '#2875c7',
-          'red-hover': '#1f5fa8',
+          accent: '#2875c7',
+          'accent-text': '#85bfff',
+          'accent-hover': '#1f5fa8',
         },
       },
       boxShadow: {

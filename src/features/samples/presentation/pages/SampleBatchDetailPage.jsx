@@ -244,7 +244,7 @@ const DetalleLoteMuestrasPage = () => {
       label: "ID MUESTRA",
       minWidth: 130,
       render: (row) => (
-        <span className="font-mono font-bold text-red-400">{row.id}</span>
+        <span className="font-mono font-bold text-go-accent-text">{row.id}</span>
       ),
     },
     {
@@ -336,7 +336,7 @@ const DetalleLoteMuestrasPage = () => {
 
             <div className="w-full h-2 bg-gray-700 rounded-full">
               <div
-                className="h-2 bg-red-600 rounded-full"
+                className="h-2 bg-go-accent rounded-full"
                 style={{ width: `${progress.porcentaje}%` }}
               />
             </div>
@@ -385,7 +385,7 @@ const DetalleLoteMuestrasPage = () => {
           </p>
           <button
             onClick={() => router.push("/muestras/lotes")}
-            className="bg-red-600 hover:bg-red-700 px-5 py-3 rounded-lg font-semibold"
+            className="bg-go-accent hover:bg-go-accent-hover px-5 py-3 rounded-lg font-semibold"
           >
             Volver a lotes
           </button>
@@ -404,7 +404,7 @@ const DetalleLoteMuestrasPage = () => {
       {actionLoading ? (
         <div className="fixed inset-0 z-[10000] bg-black/80 backdrop-blur-sm grid place-items-center cursor-wait" role="status" aria-busy="true">
           <div className="bg-[#181818] border border-[#444] rounded-xl px-10 py-8 text-center shadow-2xl">
-            <RefreshCw className="animate-spin mx-auto mb-4 text-red-500" size={42} />
+            <RefreshCw className="animate-spin mx-auto mb-4 text-go-accent-text" size={42} />
             <strong>Actualizando la muestra...</strong>
             <p className="text-gray-400 text-sm mt-2">Espere un momento. No cierre esta página.</p>
           </div>
@@ -462,7 +462,7 @@ const DetalleLoteMuestrasPage = () => {
             <button
               onClick={() => router.push(`/muestras/resultados?lote=${lote.id}`)}
               disabled={!canEnterResults(lote)}
-              className="inline-flex items-center gap-2 px-3 py-2 bg-[#f5222d] hover:bg-[#d91d27] disabled:opacity-40 disabled:cursor-not-allowed rounded-md text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-3 py-2 bg-go-accent hover:bg-go-accent-hover disabled:opacity-40 disabled:cursor-not-allowed rounded-md text-sm font-semibold"
               title={canEnterResults(lote) ? "Ingresar resultados" : "Primero asigne y confirme pruebas"}
             >
               <FileSpreadsheet size={18} />
@@ -489,7 +489,7 @@ const DetalleLoteMuestrasPage = () => {
 
               <div className="w-full h-2 bg-gray-700 rounded-full">
                 <div
-                  className="h-2 bg-red-600 rounded-full"
+                  className="h-2 bg-go-accent rounded-full"
                   style={{ width: `${progresoLote.porcentaje}%` }}
                 />
               </div>
@@ -662,8 +662,8 @@ const DetalleLoteMuestrasPage = () => {
         }
 
         .input-dark:focus {
-          border-color: #dc2626;
-          box-shadow: 0 0 0 1px #dc2626;
+          border-color: var(--go-accent);
+          box-shadow: 0 0 0 1px var(--go-accent);
         }
 
         .input-dark::placeholder {

@@ -79,7 +79,7 @@ const SignaturePad = ({ onSave, onClose }) => {
         </button>
         <button
           onClick={onClose}
-          className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 flex-1"
+          className="px-4 py-2 bg-go-elevated text-white rounded hover:bg-go-hover flex-1"
         >
           Cancelar
         </button>
@@ -91,7 +91,7 @@ const SignaturePad = ({ onSave, onClose }) => {
         </button>
       </div>
       <p className="text-xs text-gray-500 mt-2 text-center">
-        Firma en el ?rea arriba. Funciona con mouse y pantallas t?ctiles.
+        Firma en el área superior. Funciona con mouse y pantallas táctiles.
       </p>
     </div>
   );
@@ -154,10 +154,10 @@ const AnalysisReport = () => {
   const [signaturePath, setSignaturePath] = useState(null);
   const [showSignatureModal, setShowSignatureModal] = useState(false);
 
-  // Estados para comentarios autom?ticos
+  // Estados para comentarios automáticos
   const [autoComments, setAutoComments] = useState({});
 
-  // Configuraci?n de React Quill
+  // Configuración de React Quill
   const quillModules = {
     toolbar: [
       [{ 'header': [1, 2, 3, false] }],
@@ -182,10 +182,10 @@ const AnalysisReport = () => {
     { value: 'NO DESEADO', label: 'NO DESEADO', color: 'bg-red-100 text-red-800' },
     { value: 'PENDIENTE', label: 'PENDIENTE', color: 'bg-yellow-100 text-yellow-800' },
     { value: 'REVISAR', label: 'REVISAR', color: 'bg-orange-100 text-orange-800' },
-    { value: 'CR?TICO', label: 'CR?TICO', color: 'bg-purple-100 text-purple-800' }
+    { value: 'CRÍTICO', label: 'CRÍTICO', color: 'bg-purple-100 text-purple-800' }
   ];
 
-  // NUEVA: Funci?n para cargar firma en base64
+  // NUEVA: Función para cargar firma en base64
 
 
   useEffect(() => {
@@ -206,12 +206,12 @@ const AnalysisReport = () => {
             setReportComments(report.comentarios || '');
             setReportConclusions(report.conclusiones || '');
             
-            // Cargar el estado de l?mites desde el reporte
+            // Cargar el estado de límites desde el reporte
             setShowLimits(report.with_limites || false);
             
             // Cargar firma en base64 si existe
             if (report.firma_ruta) {
-              // Intentar cargar desde el endpoint espec?fico
+              // Intentar cargar desde el endpoint específico
           
               if  (report.firma_base64) {
                 // Usar el base64 que viene en el reporte
@@ -247,7 +247,7 @@ const AnalysisReport = () => {
         setEditedResults(initialResults);
         setEditedComments(initialComments);
 
-        // Calcular comentarios autom?ticos
+        // Calcular comentarios automáticos
         calculateAutoComments(sampleResponse.data, initialResults);
         
       } catch (error) {
@@ -393,12 +393,12 @@ const AnalysisReport = () => {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-go-red"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-go-accent"></div>
       </div>
     );
   }
 
-  // Funci?n para ver/generar PDF
+  // Función para ver/generar PDF
   const handleViewPDF = async () => {
     try {
       setGeneratingPDF(true);
@@ -413,7 +413,7 @@ const AnalysisReport = () => {
       const url = URL.createObjectURL(blob);
       setPdfUrl(url);
       
-      // Abrir en nueva pesta?a
+      // Abrir en nueva pestaña
       window.open(url, '_blank');
       
       toast.success('PDF generado exitosamente');
@@ -438,14 +438,14 @@ const AnalysisReport = () => {
         </div>
       )}
 
-      {/* Header con controles de edici?n */}
+      {/* Header con controles de edición */}
       <div className="-mx-8 -mt-8 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-t-xl border-b border-white/[0.08] bg-[#191b1e] p-4 text-white">
         <h2 className="text-base font-semibold text-white">
-          Reporte de An?lisis - Muestra {muestra}
+          Reporte de Análisis - Muestra {muestra}
         </h2>
         
         <div className="flex gap-2 items-center">
-          {/* Bot?n para activar/desactivar l?mites */}
+          {/* Botón para activar/desactivar límites */}
           <button
             onClick={toggleLimits}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
@@ -457,7 +457,7 @@ const AnalysisReport = () => {
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
-            {showLimits ? 'Desactivar L?mites' : 'Activar L?mites'}
+            {showLimits ? 'Desactivar Límites' : 'Activar Límites'}
           </button>
           
           <button
@@ -530,19 +530,16 @@ const AnalysisReport = () => {
             <img src="/logo-dataia.png" alt="Logo DATAIA Engineering" className="h-[45px] object-contain" />
           </div>
           <div className="flex flex-col justify-center text-center leading-[0.9] px-1 space-y-0">
-            <p className="text-[9px]">NIT: 830135980-4</p>
-            <p className="text-[9px]">Parque Industrial Ciem Oikos de Occidente</p>
-            <p className="text-[9px]">Autopista Bogot? - Medell?n</p>
-            <p className="text-[9px]">KM 2.5 V?a a Parcelas 900 Mts - Bodega K172</p>
+            <p className="text-[10px]">DATAIA Engineering</p>
           </div>
         </div>
 
-        {/* Columna central (T?tulo) */}
+        {/* Columna central (Título) */}
         <div className="border-r border-black flex items-center justify-center">
-          <h1 className="text-[16px] font-semibold underline">ORDEN DE AN?LISIS</h1>
+          <h1 className="text-[16px] font-semibold underline">ORDEN DE ANÁLISIS</h1>
         </div>
 
-        {/* Columna con ?cono */}
+        {/* Columna con ícono */}
         <div className="border-r border-black flex items-center justify-center">
           <img src="/icon-report.png" alt="Icono" className="h-[70px] object-contain" />
         </div>
@@ -551,7 +548,7 @@ const AnalysisReport = () => {
         <div className="grid grid-rows-[1fr_1fr] h-full">
           <div className="flex flex-col border-b border-black">
             <div className="border-b border-black text-center text-[10px] font-semibold py-1">
-              Orden de An?lisis N?
+              Orden de Análisis N°
             </div>
             <div className="flex-1 flex items-center justify-center text-[13px] font-bold">
               {reportData?.consecutivo || '091-2025'}
@@ -568,7 +565,7 @@ const AnalysisReport = () => {
         </div>
       </div>
 
-      {/* Informaci?n de la muestra */}
+      {/* Información de la muestra */}
       <div className="w-full mt-4">
         <table className="w-full border-collapse border border-black text-[11px]">
           <tbody>
@@ -607,11 +604,11 @@ const AnalysisReport = () => {
         <table className="w-full border-collapse border border-black text-[10px]">
           <thead>
             <tr className="bg-gray-100">
-              <th className="border border-black p-1 font-semibold text-left w-[220px]">AN?LISIS</th>
+              <th className="border border-black p-1 font-semibold text-left w-[220px]">ANÁLISIS</th>
               <th className="border border-black p-1 font-semibold text-center w-[110px]">MÉTODO</th>
               <th className="border border-black p-1 font-semibold text-center w-[80px]">RESULTADO</th>
               <th className="border border-black p-1 font-semibold text-center w-[70px]">UNIDADES</th>
-              <th className="border border-black p-1 font-semibold text-center w-[100px]">L?MITE</th>
+              <th className="border border-black p-1 font-semibold text-center w-[100px]">LÍMITE</th>
               <th className="border border-black p-1 font-semibold text-center w-[100px]">COMENTARIO</th>
             </tr>
           </thead>
@@ -713,7 +710,7 @@ const AnalysisReport = () => {
                       </div>
                     </td>
                     
-                    {/* COLUMNA DE L?MITES - Subpruebas */}
+                    {/* COLUMNA DE LÍMITES - Subpruebas */}
                     <td className="border border-black p-0 align-top">
                       <div className="flex flex-col">
                         {prueba.subpruebas.map((subprueba, index) => (

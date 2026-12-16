@@ -14,6 +14,8 @@
   --go-muted: #858b94;
   --go-muted-strong: #6f7680;
   --go-accent: #2875c7;
+  --go-accent-rgb: 40, 117, 199;
+  --go-accent-text: #85bfff;
   --go-accent-hover: #1f5fa8;
   --go-success: #4fb57a;
   --go-warning: #d8a44c;

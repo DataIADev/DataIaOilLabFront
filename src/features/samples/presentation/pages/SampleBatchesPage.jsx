@@ -547,7 +547,7 @@ const LotesMuestrasPage = () => {
         .hero-text { color: #c6c6c6; margin: 10px 0 0; max-width: 760px; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
         .primary-btn, .ghost-btn, .ghost-inline, .icon-refresh, .mini-action { border: 1px solid #444; color: white; cursor: pointer; transition: .18s ease; }
-        .primary-btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 14px; background: #ef232a; border-color: #ef232a; padding: 12px 18px; font-weight: 800; }
+        .primary-btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 14px; background: var(--go-accent); border-color: var(--go-accent); padding: 12px 18px; font-weight: 800; }
         .primary-btn:hover { filter: brightness(1.08); }
         .ghost-btn { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 14px; background: #1f2937; padding: 12px 18px; font-weight: 700; }
         .ghost-btn.yellow { background: #5b4a0f; border-color: #7c6416; }
@@ -557,14 +557,14 @@ const LotesMuestrasPage = () => {
         .ghost-btn.teal { background: rgba(15,118,110,.72); border-color: rgba(45,212,191,.35); }
         .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
         .summary-card { padding: 12px 14px; display: flex; gap: 14px; align-items: center; }
-        .summary-icon { width: 48px; height: 48px; border-radius: 15px; background: rgba(239,35,42,.14); border: 1px solid rgba(239,35,42,.34); display: grid; place-items: center; color: #f87171; }
+        .summary-icon { width: 48px; height: 48px; border-radius: 15px; background: rgba(var(--go-accent-rgb),.14); border: 1px solid rgba(var(--go-accent-rgb),.34); display: grid; place-items: center; color: #f87171; }
         .summary-card p { margin: 0; color: #a3a3a3; font-size: 14px; }
         .summary-card h3 { margin: 4px 0 0; font-size: 32px; }
         .filters-card { padding: 12px 14px; display: grid; grid-template-columns: 2fr repeat(4, minmax(0,1fr)) auto; gap: 14px; align-items: end; }
         .filter-field { display: grid; gap: 8px; }
         .filter-field label { font-size: 13px; color: #cfcfcf; font-weight: 700; }
         .filter-field input, .filter-field select { width: 100%; background: #111; border: 1px solid #404040; color: white; border-radius: 14px; min-height: 48px; padding: 0 14px; outline: none; }
-        .filter-field input:focus, .filter-field select:focus { border-color: #ef232a; }
+        .filter-field input:focus, .filter-field select:focus { border-color: var(--go-accent); }
         .search-wrap { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 48px; border-radius: 14px; border: 1px solid #404040; background: #111; }
         .search-wrap input { border: 0; background: transparent; padding: 0; min-height: auto; }
         .filter-actions { display: flex; gap: 10px; }
@@ -583,9 +583,9 @@ const LotesMuestrasPage = () => {
         .table-row-head { background: #202020; color: #a3a3a3; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; font-weight: 800; }
         .sort-header { width: 100%; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; text-align: left; }
         .sort-header:hover, .sort-header.active { color: #fff; }
-        .active-row { background: rgba(239,35,42,.08); box-shadow: inset 0 0 0 1px rgba(239,35,42,.28); }
+        .active-row { background: rgba(var(--go-accent-rgb),.08); box-shadow: inset 0 0 0 1px rgba(var(--go-accent-rgb),.28); }
         .radio-select { width: 18px; height: 18px; border-radius: 999px; border: 2px solid #6b7280; background: transparent; }
-        .radio-active { border-color: #ef232a; box-shadow: inset 0 0 0 4px #ef232a; }
+        .radio-active { border-color: var(--go-accent); box-shadow: inset 0 0 0 4px var(--go-accent); }
         .strong { color: #fca5a5; }
         .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
         .table-row strong { display: block; }

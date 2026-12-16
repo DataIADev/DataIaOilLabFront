@@ -243,7 +243,7 @@ const CreateMachine = () => {
               {/* Empresa */}
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-[#b8bdc5]">
-                  Empresa <span className="text-[#ef6a70]">*</span>
+                  Empresa <span className="text-[#85bfff]">*</span>
                 </label>
                 <select
                   name="empresa"
@@ -265,7 +265,7 @@ const CreateMachine = () => {
               {/* Carpeta Destino */}
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-[#b8bdc5]">
-                  Carpeta destino <span className="text-[#ef6a70]">*</span>
+                  Carpeta destino <span className="text-[#85bfff]">*</span>
                 </label>
                 <select
                   name="carpeta"
@@ -288,7 +288,7 @@ const CreateMachine = () => {
               {/* Nombre */}
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-[#b8bdc5]">
-                  Nombre de la máquina <span className="text-[#ef6a70]">*</span>
+                  Nombre de la máquina <span className="text-[#85bfff]">*</span>
                 </label>
                 <input
                   type="text"
@@ -304,7 +304,7 @@ const CreateMachine = () => {
               {/* Código de equipo - MEJORADO */}
               <div className="space-y-2">
                 <label className="block text-xs font-semibold text-[#b8bdc5]">
-                  Código de equipo <span className="text-[#ef6a70]">*</span>
+                  Código de equipo <span className="text-[#85bfff]">*</span>
                 </label>
                 <div className="flex gap-2">
                   <input

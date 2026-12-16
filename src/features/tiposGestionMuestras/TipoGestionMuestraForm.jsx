@@ -480,7 +480,7 @@ const styles = `
 }
 
 .tg-header p {
-  color: #ff4545;
+  color: var(--go-accent-text);
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-weight: 900;
@@ -512,7 +512,7 @@ const styles = `
   cursor: pointer;
 }
 
-.tg-primary { background: #ef2429; color: #fff; box-shadow: 0 18px 40px rgba(239, 36, 41, .18); }
+.tg-primary { background: var(--go-accent); color: #fff; box-shadow: 0 18px 40px rgba(var(--go-accent-rgb), .18); }
 .tg-primary:disabled { opacity: .6; cursor: not-allowed; }
 .tg-secondary { background: #23242c; color: #fff; border: 1px solid #343640; }
 .tg-ghost { background: #15161b; color: #e5e7eb; border: 1px solid #30323a; }
@@ -569,7 +569,7 @@ const styles = `
 }
 
 .tg-field input:focus,
-.tg-search input:focus { border-color: #ef2429; box-shadow: 0 0 0 4px rgba(239,36,41,.12); }
+.tg-search input:focus { border-color: var(--go-accent); box-shadow: 0 0 0 4px rgba(var(--go-accent-rgb),.12); }
 .tg-field small { display: block; color: #94a3b8; margin-top: 8px; }
 .tg-field em { display: block; color: #ff6b70; margin-top: 8px; font-style: normal; font-size: 13px; }
 
@@ -595,7 +595,7 @@ const styles = `
   gap: 9px;
 }
 
-.tg-switch-row button.active { background: #ef2429; color: white; }
+.tg-switch-row button.active { background: var(--go-accent); color: white; }
 
 .tg-check {
   margin-top: 20px;
@@ -606,7 +606,7 @@ const styles = `
   font-weight: 800;
 }
 
-.tg-check input { width: 18px; height: 18px; accent-color: #ef2429; }
+.tg-check input { width: 18px; height: 18px; accent-color: var(--go-accent); }
 
 .tg-company-toolbar {
   display: grid;
@@ -646,7 +646,7 @@ const styles = `
   font-weight: 800;
 }
 
-.tg-company-card.selected { border-color: #ef2429; background: rgba(239,36,41,.12); color: #fff; }
+.tg-company-card.selected { border-color: var(--go-accent); background: rgba(var(--go-accent-rgb),.12); color: #fff; }
 .tg-plus-dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1px solid #40434f; color: #cbd5e1; }
 
 .tg-error-box {

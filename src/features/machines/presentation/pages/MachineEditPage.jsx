@@ -475,14 +475,14 @@ const EditMachine = () => {
       <div className="min-h-screen bg-[#1a1a1a] text-white p-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center py-12">
-            <div className="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-go-accent rounded-full flex items-center justify-center mx-auto mb-4">
               <span className="text-2xl">⚠️</span>
             </div>
             <h2 className="text-xl font-semibold text-white mb-2">Error al cargar</h2>
             <p className="text-[#d9d9d9] mb-4">{error}</p>
             <button
               onClick={handleBack}
-              className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition duration-200"
+              className="bg-go-accent hover:bg-go-accent-hover text-white px-6 py-2 rounded-lg transition duration-200"
             >
               Volver
             </button>
@@ -524,7 +524,7 @@ const EditMachine = () => {
           {/* Información de la Máquina */}
           <div className="bg-[#292929] rounded-lg border border-[#333] p-6">
             <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-              <Cpu size={24} className="text-red-500" />
+              <Cpu size={24} className="text-go-accent-text" />
               Información de la Máquina
             </h2>
             
@@ -539,7 +539,7 @@ const EditMachine = () => {
                   name="nombre"
                   value={formData.nombre}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent"
                   required
                   placeholder="Nombre de la máquina"
                 />
@@ -555,7 +555,7 @@ const EditMachine = () => {
                   name="codigo_equipo"
                   value={formData.codigo_equipo}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent"
                   required
                   placeholder="Código de la máquina"
                 />
@@ -571,7 +571,7 @@ const EditMachine = () => {
                   name="numero_serie"
                   value={formData.numero_serie}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent"
                   placeholder="Número de serie"
                 />
               </div>
@@ -582,7 +582,7 @@ const EditMachine = () => {
                   Estado
                 </label>
                 <select
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent"
                 >
                   <option value="activo">Activo</option>
                   <option value="inactivo">Inactivo</option>
@@ -601,7 +601,7 @@ const EditMachine = () => {
                   value={formData.descripcion}
                   onChange={handleChange}
                   rows={4}
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent resize-vertical"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent resize-vertical"
                   placeholder="Descripción detallada de la máquina, características técnicas, etc."
                 />
               </div>
@@ -613,7 +613,7 @@ const EditMachine = () => {
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-6">
               <div>
                 <h2 className="text-xl font-semibold text-white flex items-center gap-2">
-                  <Gauge size={24} className="text-red-500" />
+                  <Gauge size={24} className="text-go-accent-text" />
                   Puntos de medida
                 </h2>
                 <p className="text-sm text-[#b9bec8] mt-2 max-w-2xl">
@@ -675,14 +675,14 @@ const EditMachine = () => {
                 <div><label className="block text-sm font-medium text-white mb-2">Frecuencia de análisis</label><div className="grid grid-cols-[1fr_130px] gap-2"><input type="number" min="0" name="frecuencia_analisis" value={pointForm.frecuencia_analisis} onChange={handlePointChange} className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white" /><select name="unidad_frecuencia_analisis" value={pointForm.unidad_frecuencia_analisis} onChange={handlePointChange} className="px-3 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white"><option value="horas">Horas</option><option value="días">Días</option><option value="meses">Meses</option></select></div></div>
                 <div className="md:col-span-2"><label className="block text-sm font-medium text-white mb-2">Descripción</label><textarea name="descripcion" value={pointForm.descripcion} onChange={handlePointChange} rows={3} placeholder="Ubicación o condición de toma de la muestra" className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white resize-vertical" /></div>
               </div>
-              <div className="mt-4 flex justify-end"><button type="button" onClick={handleSaveSamplingPoint} disabled={pointSaving} className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg disabled:opacity-50">{pointSaving ? 'Guardando...' : editingPointId ? 'Actualizar punto' : 'Crear punto de medida'}</button></div>
+              <div className="mt-4 flex justify-end"><button type="button" onClick={handleSaveSamplingPoint} disabled={pointSaving} className="px-5 py-2 bg-go-accent hover:bg-go-accent-hover text-white rounded-lg disabled:opacity-50">{pointSaving ? 'Guardando...' : editingPointId ? 'Actualizar punto' : 'Crear punto de medida'}</button></div>
             </div>
           </section>
 
           {/* Información de Empresa y Carpeta */}
           <div className="bg-[#292929] rounded-lg border border-[#333] p-6">
             <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-              <MapPin size={24} className="text-red-500" />
+              <MapPin size={24} className="text-go-accent-text" />
               Ubicación y Organización
             </h2>
             
@@ -697,7 +697,7 @@ const EditMachine = () => {
                   value={formData.empresa}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent"
                 >
                   <option value="">Seleccionar empresa</option>
                   {companies.map((company) => (
@@ -721,7 +721,7 @@ const EditMachine = () => {
                   value={formData.carpeta}
                   onChange={handleChange}
                   disabled={!formData.empresa}
-                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full px-4 py-2 bg-[#1a1a1a] border border-[#444] rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-go-accent focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <option value="">
                     {formData.empresa ? 'Seleccionar ubicación' : 'Primero seleccione una empresa'}
@@ -795,7 +795,7 @@ const EditMachine = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
+                className="px-6 py-2 bg-go-accent hover:bg-go-accent-hover text-white rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
               >
                 {saving ? (
                   <>

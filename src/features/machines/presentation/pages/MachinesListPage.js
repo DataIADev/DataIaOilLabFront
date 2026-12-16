@@ -207,7 +207,7 @@ export default function MachinesPage() {
               { id: 'codigo_equipo', label: 'Código', minWidth: 120, render: (machine) => machine.codigo_equipo || '-' },
               { id: 'numero_serie', label: 'Serie', minWidth: 120, render: (machine) => machine.numero_serie || '-' },
               { id: 'puntos_muestreo_activos', label: 'Puntos', width: 80, render: (machine) => machine.puntos_muestreo_activos || 0 },
-              { id: 'ubicacion_activo', label: 'Ubicación / Draga', minWidth: 160, render: (machine) => machine.ubicacion_activo || 'Sin ubicación' },
+              { id: 'ubicacion_activo', label: 'Ubicación del activo', minWidth: 160, render: (machine) => machine.ubicacion_activo || 'Sin ubicación' },
               { id: 'empresa', label: 'Empresa', minWidth: 150, render: (machine) => machine.empresa_info?.nombre || '-' },
               {
                 id: 'acciones',

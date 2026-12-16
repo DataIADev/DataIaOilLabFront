@@ -46,7 +46,7 @@ una ruta los reincorpora accidentalmente.
   estados del área de configuración.
 - `src/shared/ui/PageHeader.jsx`, `MetricStrip.jsx`, `OverflowMenu.jsx`: misma
   jerarquía visual para títulos, métricas y acciones por fila.
-- `src/shared/ui/GlobalOilLoader.jsx`: cargador de Global Oil en lugar del
+- `src/shared/ui/DataiaLoader.jsx`: cargador de DATAIA Lab en lugar del
   indicador de Next.js.
 
 La guía para las nuevas pantallas está en

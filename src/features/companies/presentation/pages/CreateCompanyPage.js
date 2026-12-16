@@ -184,7 +184,7 @@ function CreateCompany() {
                   name="nombre"
                   value={formData.nombre}
                   onChange={handleChange}
-                  placeholder="Ej. Mineros S.A."
+                  placeholder="Ej. Taller Nébora"
                   required
                 />
               </label>
@@ -357,20 +357,20 @@ function CreateCompany() {
         .sectionHead p { margin:4px 0 0;color:#858b94;font-size:13px; }
         .fieldsGrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
         .field { display:grid;gap:7px; } .field.wide { grid-column:1/-1; }
-        .field span { color:#b8bdc5;font-size:12px;font-weight:650; } .field b { color:var(--go-red); }
+        .field span { color:#b8bdc5;font-size:12px;font-weight:650; } .field b { color:var(--go-accent); }
         input,select { min-height:40px;border:1px solid #353940;background:#141518;color:#eef0f3;border-radius:7px;padding:8px 11px;outline:none;font-size:13px; }
         input:focus,select:focus { border-color:#595f68;box-shadow:0 0 0 2px rgba(255,255,255,.035); }
         .toggleLine { margin-top:16px;display:flex;align-items:flex-start;gap:10px;color:#d8dbe0;cursor:pointer;font-size:13px; }
         .transferToggle { padding:12px 14px;border:1px solid var(--go-border-soft);border-radius:8px;background:#17191c; }
-        .toggleLine input { width:16px;height:16px;min-height:16px;accent-color:var(--go-red);margin-top:2px; }
+        .toggleLine input { width:16px;height:16px;min-height:16px;accent-color:var(--go-accent);margin-top:2px; }
         .toggleLine span { display:grid;gap:3px;font-weight:650; } .toggleLine small { color:#7f858e;font-weight:400;line-height:1.45; }
         .adminNotice,.flowBox { display:flex;gap:10px;align-items:flex-start;border:1px solid var(--go-border-soft);background:#17191c;color:#cdd1d6;padding:12px 14px;border-radius:8px;margin-bottom:16px;font-size:13px; }
-        .adminNotice { border-left:2px solid rgba(239,43,50,.55); }
+        .adminNotice { border-left:2px solid rgba(var(--go-accent-rgb),.55); }
         .flowBox { margin:16px 0 0; } .flowBox strong { color:#eef0f3; } .flowBox p { margin:4px 0 0;color:#858b94;line-height:1.45; }
         .footerBar { border-top:1px solid var(--go-border-soft);padding-top:20px;display:flex;justify-content:flex-end;gap:8px; }
         .buttonPrimary,.buttonSecondary { min-height:40px;border-radius:7px;padding:0 14px;font-weight:650;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer; }
-        .buttonPrimary { background:var(--go-red);color:#fff;border:1px solid var(--go-red); }
-        .buttonPrimary:hover { background:var(--go-red-hover);border-color:var(--go-red-hover); }
+        .buttonPrimary { background:var(--go-accent);color:#fff;border:1px solid var(--go-accent); }
+        .buttonPrimary:hover { background:var(--go-accent-hover);border-color:var(--go-accent-hover); }
         .buttonSecondary { background:#1b1d20;color:#d1d5da;border:1px solid #34383f; }
         button:disabled { opacity:.5;cursor:not-allowed; }
         .spinner { width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:999px;animation:spin .8s linear infinite; }

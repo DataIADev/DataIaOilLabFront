@@ -359,7 +359,7 @@ const DetalleLoteMuestrasPage = () => {
       label: "ID MUESTRA",
       minWidth: 130,
       render: (row) => (
-        <span className="font-mono font-bold text-red-400">{row.id}</span>
+        <span className="font-mono font-bold text-go-accent-text">{row.id}</span>
       ),
     },
     {
@@ -451,7 +451,7 @@ const DetalleLoteMuestrasPage = () => {
 
             <div className="w-full h-2 bg-gray-700 rounded-full">
               <div
-                className="h-2 bg-red-600 rounded-full"
+                className="h-2 bg-go-accent rounded-full"
                 style={{ width: `${progress.porcentaje}%` }}
               />
             </div>
@@ -500,7 +500,7 @@ const DetalleLoteMuestrasPage = () => {
           </p>
           <button
             onClick={() => router.push("/muestras/lotes")}
-            className="bg-red-600 hover:bg-red-700 px-5 py-3 rounded-lg font-semibold"
+            className="bg-go-accent hover:bg-go-accent-hover px-5 py-3 rounded-lg font-semibold"
           >
             Volver a lotes
           </button>
@@ -529,7 +529,7 @@ const DetalleLoteMuestrasPage = () => {
       {actionLoading ? (
         <div className="fixed inset-0 z-[10000] bg-black/75 backdrop-blur-sm grid place-items-center cursor-wait" role="status" aria-busy="true">
           <div className="go-card px-10 py-8 text-center">
-            <RefreshCw className="animate-spin mx-auto mb-4 text-red-500" size={36} />
+            <RefreshCw className="animate-spin mx-auto mb-4 text-go-accent-text" size={36} />
             <strong>Actualizando la muestra...</strong>
             <p className="text-gray-400 text-sm mt-2">Espere un momento. No cierre esta página.</p>
           </div>
@@ -579,7 +579,7 @@ const DetalleLoteMuestrasPage = () => {
 
               <div className="w-full h-2 bg-gray-700 rounded-full">
                 <div
-                  className="h-2 bg-red-600 rounded-full"
+                  className="h-2 bg-go-accent rounded-full"
                   style={{ width: `${progresoLote.porcentaje}%` }}
                 />
               </div>
@@ -665,7 +665,7 @@ const DetalleLoteMuestrasPage = () => {
         <section className="go-card">
           <div className="flex flex-col gap-2 border-b border-white/[0.07] pb-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-lg border border-red-500/30 bg-red-500/10 text-red-300">
+              <span className="grid h-10 w-10 place-items-center rounded-lg border border-go-accent/30 bg-go-accent/10 text-go-accent-text">
                 <History size={20} />
               </span>
               <div>
@@ -679,7 +679,7 @@ const DetalleLoteMuestrasPage = () => {
           <div className="relative mt-5 space-y-4 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:w-px before:bg-white/[0.10]">
             {timeline.results.length ? timeline.results.map((event) => (
               <article key={event.id} className="relative pl-8">
-                <span className="absolute left-0 top-2 h-[19px] w-[19px] rounded-full border-4 border-[#17191c] bg-red-500" />
+                <span className="absolute left-0 top-2 h-[19px] w-[19px] rounded-full border-4 border-[#17191c] bg-go-accent" />
                 <div className="rounded-xl border border-white/[0.07] bg-black/10 p-4">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                     <div>
@@ -800,8 +800,8 @@ const DetalleLoteMuestrasPage = () => {
         }
 
         .input-dark:focus {
-          border-color: #dc2626;
-          box-shadow: 0 0 0 1px #dc2626;
+          border-color: var(--go-accent);
+          box-shadow: 0 0 0 1px var(--go-accent);
         }
 
         .input-dark::placeholder {

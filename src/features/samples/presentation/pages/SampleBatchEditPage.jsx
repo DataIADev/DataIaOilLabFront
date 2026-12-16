@@ -146,7 +146,7 @@ const EditarLotePage = () => {
         <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <button onClick={() => router.push(`/muestras/lotes/${id}`)} className="inline-flex items-center gap-2 text-gray-300 hover:text-white mb-4"><ArrowLeft size={18} />Volver al lote</button>
-            <p className="text-xs uppercase tracking-[0.25em] text-red-400 font-bold">Información general del lote</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-go-accent-text font-bold">Información general del lote</p>
             <h1 className="text-3xl font-bold mt-1">{id}</h1>
             <p className="text-gray-300 mt-2">Edita los datos generales del lote. Las muestras se conservan.</p>
           </div>
@@ -189,7 +189,7 @@ const EditarLotePage = () => {
               <Field label="Observaciones"><textarea value={form.observaciones} onChange={(e) => updateForm('observaciones', e.target.value)} className="input-dark min-h-[100px]" /></Field>
             </div>
           </div>
-          <button disabled={saving} className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-red-600 hover:bg-red-700 disabled:opacity-50 rounded-lg font-semibold">
+          <button disabled={saving} className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-go-accent hover:bg-go-accent-hover disabled:opacity-50 rounded-lg font-semibold">
             {saving ? <RefreshCw size={18} className="animate-spin" /> : <Save size={18} />}
             Guardar cambios
           </button>
@@ -209,7 +209,7 @@ const EditarLotePage = () => {
                 type="button"
                 key={muestra.id}
                 onClick={() => router.push(`/muestras/lotes/${id}/muestras/${muestra.id}`)}
-                className="flex items-center justify-between gap-3 border border-[#35353a] bg-[#1b1b1e] rounded-md px-4 py-3 text-left hover:border-red-500"
+                className="flex items-center justify-between gap-3 border border-[#35353a] bg-[#1b1b1e] rounded-md px-4 py-3 text-left hover:border-go-accent"
               >
                 <span>
                   <strong className="block">{muestra.id}</strong>
@@ -223,7 +223,7 @@ const EditarLotePage = () => {
       </div>
       <style jsx global>{`
         .input-dark { width: 100%; background: #292929; border: 1px solid #444; color: white; border-radius: 0.5rem; padding: 0.75rem; outline: none; }
-        .input-dark:focus { border-color: #dc2626; box-shadow: 0 0 0 1px #dc2626; }
+        .input-dark:focus { border-color: var(--go-accent); box-shadow: 0 0 0 1px var(--go-accent); }
       `}</style>
     </div>
   );

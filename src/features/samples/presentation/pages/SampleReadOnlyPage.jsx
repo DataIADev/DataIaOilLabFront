@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { ArrowLeft, ClipboardList, FlaskConical, Gauge, MapPin, Wrench } from 'lucide-react';
 
 import AppErrorState from '@shared/ui/AppErrorState';
-import GlobalOilLoader from '@shared/ui/GlobalOilLoader';
+import DataiaLoader from '@shared/ui/DataiaLoader';
 import { samplesService } from '@features/samples/infrastructure/samplesService';
 
 const DATE_FORMAT = new Intl.DateTimeFormat('es-CO', {
@@ -57,7 +57,7 @@ export default function SampleReadOnlyPage() {
     Array.isArray(sample?.pruebas_asignadas) ? sample.pruebas_asignadas : []
   ), [sample]);
 
-  if (loading) return <GlobalOilLoader message="Cargando la muestra…" />;
+  if (loading) return <DataiaLoader label="Cargando la muestra…" />;
   if (error) {
     return <AppErrorState title="No se pudo cargar la muestra" description="La información no está disponible en este momento." onRetry={load} />;
   }

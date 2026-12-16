@@ -50,7 +50,7 @@ export default function SortableTableHeader({
         }
         .sortable-table-header:hover { color: #fff; }
         .sortable-table-header:focus-visible {
-          outline: 2px solid #ff3045;
+          outline: 2px solid var(--go-accent);
           outline-offset: 3px;
           border-radius: 3px;
         }
